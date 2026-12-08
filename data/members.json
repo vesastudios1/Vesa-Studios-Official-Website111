@@ -1,0 +1,50 @@
+[
+  {
+    "id": "VS-BC-7K2Q9",
+    "name": "Aarav Deshmukh [DUMMY]",
+    "designation": "Chair — Brand & Design Committee",
+    "organization": "Vesa Studios Board Committee",
+    "photo": "/assets/members/vs-bc-7k2q9.jpg",
+    "memberSince": "2025-01",
+    "status": "active",
+    "bio": "Dummy sample record for verification testing. Oversees brand identity standards and creative direction across partner initiatives.",
+    "contact": {
+      "email": "aarav.dummy@vesastudios.site",
+      "phone": "+91 90000 00001",
+      "linkedin": "https://www.linkedin.com/company/vesastudios",
+      "website": "https://vesastudios.site"
+    }
+  },
+  {
+    "id": "VS-BC-4M9X2",
+    "name": "Meera Kulkarni [DUMMY]",
+    "designation": "Vice Chair — Digital & AI Systems",
+    "organization": "Vesa Studios Board Committee",
+    "photo": "/assets/members/vs-bc-4m9x2.jpg",
+    "memberSince": "2025-04",
+    "status": "active",
+    "bio": "Dummy sample record for verification testing. Leads web architecture, automation workflows, and AI integration advisory.",
+    "contact": {
+      "email": "meera.dummy@vesastudios.site",
+      "phone": "",
+      "linkedin": "https://www.linkedin.com/company/vesastudios",
+      "website": ""
+    }
+  },
+  {
+    "id": "VS-BC-8R5N3",
+    "name": "Rohan Verma [DUMMY]",
+    "designation": "Committee Advisor — Print & Collateral",
+    "organization": "Vesa Studios Board Committee",
+    "photo": "/assets/members/vs-bc-8r5n3.jpg",
+    "memberSince": "2024-09",
+    "status": "inactive",
+    "bio": "Dummy sample record for testing inactive member status display. Former advisor for print production and packaging.",
+    "contact": {
+      "email": "",
+      "phone": "",
+      "linkedin": "",
+      "website": "https://vesastudios.site"
+    }
+  }
+]

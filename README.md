@@ -36,7 +36,43 @@ social-media.html       → Social Media Design
 websites-gallery.html   → Selected Works / Portfolio
 pulse.html              → The Pulse — Editorial & Insights
 legal.html              → Terms, Privacy Policy & About
+verifications/          → Board Committee Member Verification Portal
+data/members.json       → Public Board Committee Member Registry
 ```
+
+---
+
+## Board Committee Member Verification
+
+The `/verifications/` portal verifies Board Committee credentials against `data/members.json`.
+
+### Adding or Removing a Member
+1. Open `data/members.json`.
+2. Add or remove a JSON object following this schema (keep only **public** information — never store addresses, ID proofs, or dates of birth):
+   ```json
+   {
+     "id": "VS-BC-7K2Q9",
+     "name": "Full Name",
+     "designation": "Role on the Board",
+     "organization": "Vesa Studios Board Committee",
+     "photo": "/assets/members/vs-bc-7k2q9.jpg",
+     "memberSince": "2025-01",
+     "status": "active",
+     "bio": "Short public bio.",
+     "contact": {
+       "email": "",
+       "phone": "",
+       "linkedin": "",
+       "website": ""
+     }
+   }
+   ```
+3. Use a non-guessable, non-sequential ID (`VS-BC-XXXXX`). Set `"status"` to `"active"` or `"inactive"`.
+4. To remove a member, delete their object from `data/members.json` (or set `"status": "inactive"`).
+
+### Member Photos
+- Place member portrait images in `assets/members/` (e.g., `assets/members/vs-bc-7k2q9.jpg`).
+- If a photo file is missing, the verification card automatically falls back to an initials avatar.
 
 ---
 

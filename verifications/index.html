@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<!-- Favicons -->
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="Vesa Studios" />
+<link rel="manifest" href="/site.webmanifest" />
+
+<!-- SEO -->
+<title>Verify Board Committee Member — Vesa Studios</title>
+<meta name="description" content="Official credential verification portal for Vesa Studios Board Committee members. Enter a member ID or scan a QR card to confirm active membership.">
+<meta name="robots" id="meta-robots" content="index, follow">
+<link rel="canonical" href="https://vesastudios.site/verifications/" />
+<script>
+  if (new URLSearchParams(window.location.search).has('id')) {
+    document.getElementById('meta-robots').setAttribute('content', 'noindex, follow');
+  }
+</script>
+
+<!-- Open Graph -->
+<meta property="og:title" content="Verify Board Committee Member — Vesa Studios">
+<meta property="og:description" content="Confirm official Vesa Studios Board Committee member credentials.">
+<meta property="og:url" content="https://vesastudios.site/verifications/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://vesastudios.site/og-image.jpg">
+<meta property="og:site_name" content="Vesa Studios">
+
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q2SQE86D4M"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Q2SQE86D4M');
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --gold:#C9A84C;--gold2:#E8D5A3;--gold3:rgba(201,168,76,.12);
+  --dark:#0A0A0A;--dark2:#111;--dark3:#181818;--dark4:#1e1e1e;
+  --text:#F5F0E8;--muted:#6A6258;--border:rgba(201,168,76,.18);
+  --red:#E05252;--green:#4ADE80;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:#060810;color:var(--text);
+  font-family:'DM Sans',sans-serif;font-weight:300;
+  overflow-x:clip;cursor:none;min-height:100vh;
+  display:flex;flex-direction:column;
+}
+:focus-visible{outline:1.5px solid var(--gold);outline-offset:3px;}
+
+/* ═══ CURSOR ═══ */
+#cur{position:fixed;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .25s,height .25s;mix-blend-mode:difference;}
+#cur-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(201,168,76,.45);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+body.hov #cur{width:22px;height:22px;}
+body.hov #cur-ring{width:64px;height:64px;}
+
+/* ═══ BACKGROUND CANVAS ═══ */
+#bg-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+#confetti-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none;}
+
+/* ═══ NAV ═══ */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:22px 48px;display:flex;justify-content:space-between;align-items:center;transition:all .4s;}
+nav.scrolled{background:rgba(10,10,10,.93);backdrop-filter:blur(14px);padding:14px 48px;border-bottom:.5px solid var(--border);}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--text);text-decoration:none;letter-spacing:.06em;}
+.nav-logo span{color:var(--gold);}
+.nav-links{display:flex;gap:34px;list-style:none;align-items:center;}
+.nav-links a{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:.5px;background:var(--gold);transition:width .3s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-links a:hover::after{width:100%;}
+.nav-links a.active{color:var(--gold);}
+.nav-links a.active::after{width:100%;}
+.nav-verify{display:inline-flex;align-items:center;gap:6px;color:var(--gold)!important;}
+.nav-verify svg{width:12px;height:12px;stroke:var(--gold);fill:none;stroke-width:1.8;flex-shrink:0;}
+.nav-verify-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);animation:navVerifyPulse 2s ease-in-out infinite;flex-shrink:0;}
+@keyframes navVerifyPulse{0%,100%{opacity:.45;transform:scale(.85);}50%{opacity:1;transform:scale(1.2);}}
+.nav-cta{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dark);background:var(--gold);padding:11px 24px;text-decoration:none;transition:all .3s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);cursor:none;}
+.nav-cta:hover{background:var(--gold2);}
+.nav-right-group{display:flex;align-items:center;gap:14px;}
+.nav-hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;background:transparent;border:.5px solid var(--border);cursor:pointer;padding:8px;z-index:1002;}
+.nav-hamburger span{display:block;width:100%;height:1px;background:var(--text);transition:transform .3s,opacity .3s;}
+.nav-hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.nav-hamburger.open span:nth-child(2){opacity:0;}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+#mobile-menu{display:none;position:fixed;inset:0;z-index:999;background:rgba(6,8,16,.97);backdrop-filter:blur(18px);flex-direction:column;justify-content:center;align-items:center;gap:22px;padding:80px 24px;opacity:0;pointer-events:none;transition:opacity .3s ease;}
+#mobile-menu.open{display:flex;opacity:1;pointer-events:auto;}
+#mobile-menu a{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.14em;color:var(--text);text-decoration:none;transition:color .25s;}
+#mobile-menu a:hover{color:var(--gold);}
+#mobile-menu .mm-verify{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border:1px solid rgba(201,168,76,.65);background:rgba(201,168,76,.14);color:var(--gold);font-size:24px;margin-bottom:8px;}
+#mobile-menu .mm-verify svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.8;}
+#mobile-menu .mm-cta{margin-top:10px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--dark);background:var(--gold);padding:13px 28px;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);}
+
+/* ═══ MAIN PORTAL ═══ */
+main{
+  position:relative;z-index:10;flex:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:120px 24px 80px;
+  min-height:calc(100vh - 140px);
+}
+.portal-wrap{width:100%;max-width:680px;margin:0 auto;text-align:center;}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;opacity:0;animation:fadeUp .7s .1s forwards;}
+.eyebrow::before,.eyebrow::after{content:'';width:24px;height:.5px;background:rgba(201,168,76,.5);}
+
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.8rem,7vw,5.2rem);
+  line-height:.95;letter-spacing:.04em;
+  color:var(--text);margin-bottom:18px;
+  opacity:0;animation:fadeUp .8s .2s forwards;
+}
+.hero-title em{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-weight:300;color:var(--gold);
+  letter-spacing:.02em;text-transform:none;
+}
+
+.hero-sub{
+  font-size:14.5px;line-height:1.75;color:rgba(245,240,232,.62);
+  max-width:480px;margin:0 auto 36px;
+  opacity:0;animation:fadeUp .8s .35s forwards;
+}
+
+.btn-primary-glow{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  padding:18px 40px;
+  background:linear-gradient(135deg,var(--gold),#DFBD69 50%,var(--gold));
+  background-size:200% 200%;
+  color:var(--dark);font-family:'DM Sans',sans-serif;
+  font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+  border:none;cursor:none;
+  clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);
+  box-shadow:0 0 32px rgba(201,168,76,.28),0 10px 30px rgba(0,0,0,.5);
+  transition:transform .3s,box-shadow .3s,background-position .4s;
+  opacity:0;animation:fadeUp .8s .45s forwards;
+}
+.btn-primary-glow:hover{
+  transform:translateY(-2px);
+  background-position:100% 50%;
+  box-shadow:0 0 46px rgba(201,168,76,.48),0 14px 36px rgba(0,0,0,.6);
+}
+.btn-primary-glow svg{width:16px;height:16px;stroke:var(--dark);fill:none;stroke-width:2;}
+
+.helper-hint{
+  margin-top:16px;font-size:11px;letter-spacing:.12em;
+  color:rgba(245,240,232,.35);text-transform:uppercase;
+  opacity:0;animation:fadeUp .8s .55s forwards;
+}
+.helper-hint code{color:rgba(201,168,76,.75);font-family:monospace;font-size:11.5px;}
+
+/* ═══ STATE PANELS ═══ */
+.state-panel{display:none;width:100%;margin-top:12px;}
+.state-panel.active{display:block;}
+
+/* ── Scanning state ── */
+.scan-box{
+  max-width:440px;margin:20px auto 0;padding:42px 28px;
+  background:rgba(16,18,28,.72);backdrop-filter:blur(16px);
+  border:.5px solid var(--border);border-radius:16px;
+}
+.pulse-ring-wrap{position:relative;width:88px;height:88px;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;}
+.pulse-ring{
+  position:absolute;inset:0;border-radius:50%;
+  border:1.5px solid var(--gold);
+  animation:ringPulse 1.4s cubic-bezier(.16,1,.3,1) infinite;
+}
+.pulse-ring.r2{animation-delay:.45s;}
+.pulse-core{
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.5);
+  display:flex;align-items:center;justify-content:center;
+}
+.pulse-core svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.8;}
+@keyframes ringPulse{0%{transform:scale(.65);opacity:.9;}100%{transform:scale(1.5);opacity:0;}}
+
+.scan-status{
+  font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2);
+  margin-bottom:18px;min-height:18px;
+}
+.scan-progress-track{width:100%;height:2px;background:rgba(255,255,255,.08);overflow:hidden;border-radius:2px;}
+.scan-progress-bar{width:0%;height:100%;background:linear-gradient(90deg,transparent,var(--gold),var(--gold2));transition:width .35s ease;}
+
+/* ── Verified Badge + Card ── */
+.verified-banner{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 18px;border-radius:999px;
+  background:rgba(74,222,128,.08);border:.5px solid rgba(74,222,128,.35);
+  color:#86EFAC;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:22px;
+}
+.verified-banner.is-inactive{
+  background:rgba(201,168,76,.1);border-color:rgba(201,168,76,.45);color:var(--gold2);
+}
+.check-svg{width:18px;height:18px;}
+.check-path{
+  stroke-dasharray:30;stroke-dashoffset:30;
+  animation:drawCheck .55s .15s ease forwards;
+}
+@keyframes drawCheck{to{stroke-dashoffset:0;}}
+
+.member-card-shell{
+  perspective:1200px;max-width:600px;margin:0 auto;text-align:left;
+}
+.member-card{
+  position:relative;border-radius:18px;padding:1.5px;
+  background:linear-gradient(125deg,rgba(201,168,76,.7),rgba(232,213,163,.2),rgba(201,168,76,.6),rgba(255,255,255,.08));
+  background-size:250% 250%;
+  animation:shimmerBorder 6s ease infinite;
+  box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 40px rgba(201,168,76,.12);
+  transform-style:preserve-3d;
+  transition:transform .2s ease-out;
+}
+@keyframes shimmerBorder{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+.member-card-inner{
+  background:linear-gradient(160deg,rgba(16,18,28,.95),rgba(10,10,14,.97));
+  backdrop-filter:blur(22px);
+  border-radius:17px;padding:32px;position:relative;overflow:hidden;
+}
+.member-card-inner::before{
+  content:'';position:absolute;top:-60%;right:-30%;width:320px;height:320px;
+  background:radial-gradient(circle,rgba(201,168,76,.09),transparent 70%);
+  pointer-events:none;
+}
+
+.mc-top{display:flex;gap:22px;align-items:center;margin-bottom:24px;flex-wrap:wrap;}
+.mc-avatar{
+  width:88px;height:88px;border-radius:14px;overflow:hidden;flex-shrink:0;
+  border:1px solid rgba(201,168,76,.4);background:rgba(201,168,76,.1);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:.06em;color:var(--gold);
+}
+.mc-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+.mc-head{flex:1;min-width:200px;}
+.mc-id-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
+.mc-id{
+  font-family:monospace;font-size:12px;letter-spacing:.12em;color:var(--gold);
+  background:rgba(201,168,76,.1);padding:3px 9px;border-radius:4px;border:.5px solid rgba(201,168,76,.3);
+}
+.mc-status{
+  font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  padding:3px 10px;border-radius:999px;
+}
+.mc-status.active{background:rgba(74,222,128,.12);color:#86EFAC;border:.5px solid rgba(74,222,128,.3);}
+.mc-status.inactive{background:rgba(224,82,82,.12);color:#FCA5A5;border:.5px solid rgba(224,82,82,.35);}
+.mc-name{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:400;line-height:1.1;color:var(--text);margin-bottom:4px;}
+.mc-role{font-size:13px;color:var(--gold2);letter-spacing:.04em;}
+
+.mc-meta-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  padding:18px 0;border-top:.5px solid rgba(255,255,255,.08);border-bottom:.5px solid rgba(255,255,255,.08);
+  margin-bottom:18px;
+}
+.mc-label{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.mc-val{font-size:13.5px;color:var(--text);}
+
+.mc-bio{font-size:13.5px;line-height:1.75;color:rgba(245,240,232,.75);margin-bottom:20px;}
+
+.mc-contacts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;}
+.mc-contact-chip{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 13px;border-radius:8px;
+  background:rgba(255,255,255,.03);border:.5px solid rgba(201,168,76,.22);
+  color:var(--text);font-size:12px;text-decoration:none;
+  transition:border-color .25s,background .25s;cursor:none;
+}
+.mc-contact-chip:hover{border-color:var(--gold);background:rgba(201,168,76,.08);color:var(--gold2);}
+.mc-contact-chip svg{width:13px;height:13px;stroke:var(--gold);fill:none;stroke-width:1.7;}
+
+.mc-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px;}
+.btn-sec{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 20px;border:.5px solid rgba(201,168,76,.35);
+  background:rgba(16,18,28,.8);color:var(--text);
+  font-family:'DM Sans',sans-serif;font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  border-radius:6px;cursor:none;transition:all .25s;
+}
+.btn-sec:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.08);}
+.btn-sec.gold-solid{background:var(--gold);color:var(--dark);border-color:var(--gold);font-weight:700;}
+.btn-sec.gold-solid:hover{background:var(--gold2);color:var(--dark);}
+
+/* Staggered reveal on card */
+.mc-stagger{opacity:0;transform:translateY(12px);animation:staggerIn .5s ease forwards;}
+.mc-stagger.d1{animation-delay:.08s;}
+.mc-stagger.d2{animation-delay:.16s;}
+.mc-stagger.d3{animation-delay:.24s;}
+.mc-stagger.d4{animation-delay:.32s;}
+.mc-stagger.d5{animation-delay:.40s;}
+@keyframes staggerIn{to{opacity:1;transform:translateY(0);}}
+
+/* ── Error state ── */
+.error-card{
+  max-width:460px;margin:16px auto 0;padding:34px 28px;
+  background:rgba(26,12,14,.75);backdrop-filter:blur(16px);
+  border:.5px solid rgba(224,82,82,.4);border-radius:16px;
+}
+.error-card.shake{animation:shakeX .45s ease;}
+@keyframes shakeX{0%,100%{transform:translateX(0);}20%,60%{transform:translateX(-8px);}40%,80%{transform:translateX(8px);}}
+.err-icon{
+  width:52px;height:52px;border-radius:50%;margin:0 auto 16px;
+  background:rgba(224,82,82,.12);border:1px solid rgba(224,82,82,.45);
+  display:flex;align-items:center;justify-content:center;color:var(--red);
+}
+.err-title{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:#FCA5A5;margin-bottom:8px;}
+.err-msg{font-size:13.5px;line-height:1.7;color:rgba(245,240,232,.7);margin-bottom:22px;}
+
+/* ═══ INPUT MODAL ═══ */
+.modal-backdrop{
+  display:none;position:fixed;inset:0;z-index:2000;
+  background:rgba(4,6,12,.84);backdrop-filter:blur(14px);
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal-backdrop.open{display:flex;}
+.modal-box{
+  width:100%;max-width:460px;padding:34px 30px;
+  background:linear-gradient(160deg,#12141f,#0a0b10);
+  border:.5px solid rgba(201,168,76,.4);border-radius:18px;
+  box-shadow:0 28px 70px rgba(0,0,0,.75),0 0 40px rgba(201,168,76,.1);
+  position:relative;text-align:left;
+}
+.modal-close{
+  position:absolute;top:16px;right:16px;width:32px;height:32px;
+  background:transparent;border:.5px solid rgba(255,255,255,.15);border-radius:50%;
+  color:var(--muted);font-size:16px;cursor:none;display:flex;align-items:center;justify-content:center;
+  transition:color .2s,border-color .2s;
+}
+.modal-close:hover{color:var(--gold);border-color:var(--gold);}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.06em;margin-bottom:6px;}
+.modal-sub{font-size:13px;color:rgba(245,240,232,.6);margin-bottom:22px;line-height:1.6;}
+.id-label{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.id-input{
+  width:100%;padding:16px 18px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.35);border-radius:10px;
+  color:var(--text);font-family:monospace;font-size:18px;letter-spacing:.16em;text-transform:uppercase;
+  transition:border-color .25s,box-shadow .25s;margin-bottom:18px;
+}
+.id-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 22px rgba(201,168,76,.18);}
+.id-input::placeholder{color:rgba(255,255,255,.22);}
+.modal-submit{
+  width:100%;padding:15px;background:var(--gold);border:none;border-radius:8px;
+  color:var(--dark);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:.24em;text-transform:uppercase;cursor:none;transition:background .25s;
+}
+.modal-submit:hover{background:var(--gold2);}
+
+/* ═══ FOOTER ═══ */
+footer{position:relative;z-index:10;background:var(--dark2);border-top:.5px solid var(--border);padding:34px 48px 24px;}
+.foot-top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:18px;}
+.foot-logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.06em;}
+.foot-logo span{color:var(--gold);}
+.foot-tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:var(--muted);}
+.foot-links{display:flex;gap:24px;flex-wrap:wrap;}
+.foot-links a{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .25s;}
+.foot-links a:hover{color:var(--gold);}
+.foot-btm{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--muted);border-top:.5px solid rgba(255,255,255,.06);padding-top:16px;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  nav{padding:16px 20px;}
+  nav.scrolled{padding:12px 20px;}
+  .nav-links,.nav-cta{display:none;}
+  .nav-hamburger{display:flex;}
+  body{cursor:auto;}
+  #cur,#cur-ring{display:none;}
+  .btn-primary-glow,.btn-sec,.mc-contact-chip,.modal-close,.modal-submit{cursor:pointer;}
+  .mc-meta-grid{grid-template-columns:1fr;}
+  .member-card-inner{padding:24px 20px;}
+  footer{padding:28px 20px 22px;}
+}
+
+/* ═══ REDUCED MOTION ═══ */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="/" class="nav-logo">Vesa<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="/#services">Services</a></li>
+    <li><a href="/#packages">Packages</a></li>
+    <li><a href="/#portfolio-section">Portfolio</a></li>
+    <li><a href="/#process">Process</a></li>
+    <li><a href="/#pulse-entry">Pulse</a></li>
+    <li><a href="/#contact">Contact</a></li>
+    <li><a href="/pulse.html">The Pulse</a></li>
+    <li><a href="/verifications/" class="nav-verify active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Verify<span class="nav-verify-dot" aria-hidden="true"></span></a></li>
+  </ul>
+  <div class="nav-right-group">
+    <a href="https://wa.me/919226634637" class="nav-cta">Get a Quote</a>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div id="mobile-menu" aria-hidden="true">
+  <a href="/verifications/" class="mm-verify" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Verify Member<span class="nav-verify-dot" aria-hidden="true"></span></a>
+  <a href="/#services">Services</a>
+  <a href="/#packages">Packages</a>
+  <a href="/#portfolio-section">Portfolio</a>
+  <a href="/#process">Process</a>
+  <a href="/#contact">Contact</a>
+  <a href="/pulse.html">The Pulse</a>
+  <a href="https://wa.me/919226634637" class="mm-cta">Get a Quote</a>
+</div>
+
+<main>
+  <div class="portal-wrap">
+    <!-- HERO / IDLE STATE -->
+    <section id="hero-state" class="state-panel active">
+      <div class="eyebrow">Official Credential Registry</div>
+      <h1 class="hero-title">Verify a <em>Board Committee</em> Member</h1>
+      <p class="hero-sub">Authenticate Vesa Studios Board Committee business cards and official credentials in real time using the member ID printed on the card.</p>
+      <button type="button" class="btn-primary-glow" id="open-verify-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        Enter ID Number
+      </button>
+      <div class="helper-hint">Format: <code>VS-BC-XXXXX</code></div>
+    </section>
+
+    <!-- SCANNING STATE -->
+    <section id="scan-state" class="state-panel" aria-live="polite">
+      <div class="scan-box">
+        <div class="pulse-ring-wrap" aria-hidden="true">
+          <div class="pulse-ring"></div>
+          <div class="pulse-ring r2"></div>
+          <div class="pulse-core">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+        </div>
+        <div class="scan-status" id="scan-status-text">Authenticating…</div>
+        <div class="scan-progress-track"><div class="scan-progress-bar" id="scan-progress-bar"></div></div>
+      </div>
+    </section>
+
+    <!-- RESULT STATE -->
+    <section id="result-state" class="state-panel" aria-live="polite"></section>
+  </div>
+</main>
+
+<!-- INPUT MODAL -->
+<div class="modal-backdrop" id="verify-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="modal-close" aria-label="Close verification dialog">&times;</button>
+    <h2 class="modal-title" id="modal-title">Member Verification</h2>
+    <p class="modal-sub">Enter the Board Committee ID printed on the business card (for example, <code>VS-BC-7K2Q9</code>).</p>
+    <form id="verify-form" novalidate>
+      <label class="id-label" for="member-id-input">Member ID</label>
+      <input
+        type="text"
+        id="member-id-input"
+        class="id-input"
+        placeholder="VS-BC-XXXXX"
+        inputmode="text"
+        autocapitalize="characters"
+        autocomplete="off"
+        spellcheck="false"
+        required
+      />
+      <button type="submit" class="modal-submit">Verify Credential →</button>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-top">
+    <div><div class="foot-logo">Vesa<span>.</span></div><div class="foot-tag">Defining Brands</div></div>
+    <div class="foot-links">
+      <a href="/#services">Services</a>
+      <a href="/#portfolio-section">Work</a>
+      <a href="/#packages">Packages</a>
+      <a href="/#contact">Contact</a>
+      <a href="/pulse.html">The Pulse</a>
+      <a href="/verifications/">Verify</a>
+      <a href="/legal.html">Legal</a>
+    </div>
+  </div>
+  <div class="foot-btm"><span>© 2026 Vesa Studios. All rights reserved.</span><span>Pune, Maharashtra · India</span></div>
+</footer>
+
+<script>
+/* ══ CURSOR ══ */
+(function(){
+  const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+  let cx=0,cy=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY;});
+  (function animC(){
+    rx+=(cx-rx)*.16; ry+=(cy-ry)*.16;
+    cur.style.left=cx+'px'; cur.style.top=cy+'px';
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(animC);
+  })();
+  document.addEventListener('mouseover',e=>{
+    if(e.target.closest('a,button,input'))document.body.classList.add('hov');
+  });
+  document.addEventListener('mouseout',e=>{
+    if(e.target.closest('a,button,input'))document.body.classList.remove('hov');
+  });
+})();
+
+/* ══ NAV SCROLL + MOBILE MENU ══ */
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>40));
+(function(){
+  const btn=document.getElementById('nav-hamburger');
+  const menu=document.getElementById('mobile-menu');
+  if(!btn||!menu)return;
+  function toggle(force){
+    const open=typeof force==='boolean'?force:!menu.classList.contains('open');
+    menu.classList.toggle('open',open);
+    btn.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',String(open));
+    menu.setAttribute('aria-hidden',String(!open));
+    document.body.style.overflow=open?'hidden':'';
+  }
+  btn.addEventListener('click',()=>toggle());
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>toggle(false)));
+})();
+
+/* ══ PARTICLE NEBULA BACKGROUND ══ */
+(function(){
+  const canvas=document.getElementById('bg-canvas');
+  const ctx=canvas.getContext('2d');
+  let W,H,dpr,particles=[],t=0;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function makeP(ry){
+    return{x:Math.random()*W,y:ry?Math.random()*H:H+2,vx:(Math.random()-.5)*.18,vy:-(Math.random()*.25+.05),size:Math.random()*1.4+.3,alpha:Math.random()*.5+.1,life:Math.random(),decay:Math.random()*.0015+.0005};
+  }
+  function resize(){
+    dpr=window.devicePixelRatio||1;
+    W=window.innerWidth; H=window.innerHeight;
+    canvas.width=W*dpr; canvas.height=H*dpr;
+    canvas.style.width=W+'px'; canvas.style.height=H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    particles=[];
+    for(let i=0;i<75;i++)particles.push(makeP(true));
+  }
+  window.addEventListener('resize',resize);
+  resize();
+  function draw(){
+    t++;
+    ctx.fillStyle='#060810';
+    ctx.fillRect(0,0,W,H);
+    ctx.save();
+    ctx.strokeStyle='rgba(255,255,255,0.022)';ctx.lineWidth=.5;
+    for(let c=0;c<=12;c++){const x=(c/12)*W;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let r=0;r<=8;r++){const y=(r/8)*H;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+    ctx.restore();
+    particles.forEach((p,i)=>{
+      if(!reduced){p.x+=p.vx+Math.sin(t*.008+i)*.04;p.y+=p.vy;p.life-=p.decay;}
+      if(p.life<=0||p.y<-5){particles[i]=makeP(false);return;}
+      const a=p.alpha*Math.min(p.life*3,1);
+      ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+      ctx.fillStyle=`rgba(201,168,76,${a*.75})`;ctx.fill();
+    });
+    if(!reduced)requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ══ GOLD CONFETTI BURST ══ */
+function launchGoldBurst(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cv=document.getElementById('confetti-canvas');
+  const ctx=cv.getContext('2d');
+  const dpr=window.devicePixelRatio||1;
+  const W=window.innerWidth,H=window.innerHeight;
+  cv.width=W*dpr; cv.height=H*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const cx=W/2, cy=H*0.36;
+  const colors=['#C9A84C','#E8D5A3','#F5F0E8','#DFBD69'];
+  const pieces=Array.from({length:48},()=>({
+    x:cx,y:cy,
+    vx:(Math.random()-.5)*10,
+    vy:(Math.random()-.8)*10-2,
+    size:Math.random()*5+3,
+    rot:Math.random()*Math.PI,
+    vrot:(Math.random()-.5)*.25,
+    color:colors[Math.floor(Math.random()*colors.length)],
+    alpha:1
+  }));
+  function tick(){
+    ctx.clearRect(0,0,W,H);
+    let alive=false;
+    pieces.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy; p.vy+=0.26; p.rot+=p.vrot; p.alpha-=0.016;
+      if(p.alpha>0){
+        alive=true;
+        ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+        ctx.globalAlpha=Math.max(0,p.alpha);
+        ctx.fillStyle=p.color;
+        ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.65);
+        ctx.restore();
+      }
+    });
+    if(alive)requestAnimationFrame(tick);
+    else ctx.clearRect(0,0,W,H);
+  }
+  tick();
+}
+
+/* ══ VERIFICATION LOGIC ══ */
+(function(){
+  const heroState=document.getElementById('hero-state');
+  const scanState=document.getElementById('scan-state');
+  const resultState=document.getElementById('result-state');
+  const modal=document.getElementById('verify-modal');
+  const openBtn=document.getElementById('open-verify-btn');
+  const closeBtn=document.getElementById('modal-close');
+  const form=document.getElementById('verify-form');
+  const input=document.getElementById('member-id-input');
+  const scanStatus=document.getElementById('scan-status-text');
+  const scanBar=document.getElementById('scan-progress-bar');
+  const metaRobots=document.getElementById('meta-robots');
+
+  let membersCache=null;
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function track(eventName,params){
+    if(typeof window.gtag==='function'){
+      window.gtag('event',eventName,params||{});
+    }
+  }
+
+  function showPanel(panel){
+    [heroState,scanState,resultState].forEach(p=>p.classList.remove('active'));
+    panel.classList.add('active');
+  }
+
+  function openModal(){
+    modal.classList.add('open');
+    setTimeout(()=>input.focus(),40);
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+  }
+
+  openBtn.addEventListener('click',openModal);
+  closeBtn.addEventListener('click',closeModal);
+  modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal();});
+
+  input.addEventListener('input',()=>{
+    const pos=input.selectionStart;
+    input.value=input.value.toUpperCase();
+    if(typeof pos==='number')input.setSelectionRange(pos,pos);
+  });
+
+  async function loadMembers(){
+    if(membersCache)return membersCache;
+    const res=await fetch('/data/members.json',{cache:'no-store'});
+    if(!res.ok)throw new Error('Registry unavailable');
+    membersCache=await res.json();
+    return membersCache;
+  }
+
+  function esc(str){
+    return String(str||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function formatSince(val){
+    if(!val)return '—';
+    const parts=val.split('-');
+    if(parts.length===2){
+      const d=new Date(Number(parts[0]),Number(parts[1])-1,1);
+      if(!isNaN(d))return d.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+    }
+    return val;
+  }
+
+  function getInitials(name){
+    return String(name||'VS').replace(/\[.*?\]/g,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'VS';
+  }
+
+  function setUrlId(id){
+    const url=new URL(window.location.href);
+    if(id){
+      url.searchParams.set('id',id);
+      metaRobots.setAttribute('content','noindex, follow');
+    }else{
+      url.searchParams.delete('id');
+      metaRobots.setAttribute('content','index, follow');
+    }
+    history.replaceState(null,'',url.pathname+(url.search||''));
+  }
+
+  function downloadVCard(m){
+    const cleanName=m.name.replace(/\s*\[DUMMY\]\s*/i,'').trim();
+    const lines=[
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      `FN:${cleanName}`,
+      `ORG:${m.organization||'Vesa Studios Board Committee'}`,
+      `TITLE:${m.designation||''}`,
+      m.contact?.email?`EMAIL;TYPE=INTERNET:${m.contact.email}`:'',
+      m.contact?.phone?`TEL;TYPE=CELL:${m.contact.phone}`:'',
+      m.contact?.website?`URL:${m.contact.website}`:'',
+      `NOTE:Vesa Studios Verified Member ID: ${m.id}`,
+      'END:VCARD'
+    ].filter(Boolean).join('\r\n');
+    const blob=new Blob([lines],{type:'text/vcard;charset=utf-8'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=`${m.id.toLowerCase()}.vcf`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    track('verify_vcard_download',{member_id:m.id});
+  }
+
+  function renderValid(member){
+    const isActive=(member.status||'').toLowerCase()==='active';
+    const initials=getInitials(member.name);
+    const contacts=[];
+    if(member.contact?.email){
+      contacts.push(`<a class="mc-contact-chip" href="mailto:${esc(member.contact.email)}"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>${esc(member.contact.email)}</a>`);
+    }
+    if(member.contact?.phone){
+      contacts.push(`<a class="mc-contact-chip" href="tel:${esc(member.contact.phone.replace(/\s+/g,''))}"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>${esc(member.contact.phone)}</a>`);
+    }
+    if(member.contact?.linkedin){
+      contacts.push(`<a class="mc-contact-chip" href="${esc(member.contact.linkedin)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>`);
+    }
+    if(member.contact?.website){
+      contacts.push(`<a class="mc-contact-chip" href="${esc(member.contact.website)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Website</a>`);
+    }
+
+    resultState.innerHTML=`
+      <div class="verified-banner ${isActive?'':'is-inactive'}">
+        <svg class="check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="check-path" d="M5 13l4 4L19 7"/>
+        </svg>
+        ${isActive?'Verified Member':'Verified Record · Inactive'}
+      </div>
+      <div class="member-card-shell">
+        <div class="member-card" id="tilt-card">
+          <div class="member-card-inner">
+            <div class="mc-top mc-stagger d1">
+              <div class="mc-avatar" id="mc-avatar">
+                ${member.photo?`<img src="${esc(member.photo)}" alt="${esc(member.name)}" loading="lazy" onerror="this.parentElement.textContent='${esc(initials)}'">`:esc(initials)}
+              </div>
+              <div class="mc-head">
+                <div class="mc-id-row">
+                  <span class="mc-id">${esc(member.id)}</span>
+                  <span class="mc-status ${isActive?'active':'inactive'}">${isActive?'Active':'Inactive'}</span>
+                </div>
+                <h2 class="mc-name">${esc(member.name)}</h2>
+                <div class="mc-role">${esc(member.designation)}</div>
+              </div>
+            </div>
+            <div class="mc-meta-grid mc-stagger d2">
+              <div><div class="mc-label">Organization</div><div class="mc-val">${esc(member.organization||'Vesa Studios')}</div></div>
+              <div><div class="mc-label">Member Since</div><div class="mc-val">${esc(formatSince(member.memberSince))}</div></div>
+            </div>
+            ${member.bio?`<p class="mc-bio mc-stagger d3">${esc(member.bio)}</p>`:''}
+            ${contacts.length?`<div class="mc-contacts mc-stagger d4">${contacts.join('')}</div>`:''}
+          </div>
+        </div>
+      </div>
+      <div class="mc-actions mc-stagger d5">
+        <button type="button" class="btn-sec" id="btn-another">Verify another ID</button>
+        <button type="button" class="btn-sec" id="btn-share">Share verification link</button>
+        <button type="button" class="btn-sec gold-solid" id="btn-vcard">Save contact</button>
+      </div>
+    `;
+
+    showPanel(resultState);
+    launchGoldBurst();
+    setUrlId(member.id);
+    track('verify_success',{member_id:member.id,status:member.status});
+
+    // 3D tilt on desktop
+    const card=document.getElementById('tilt-card');
+    if(card&&!reducedMotion&&window.matchMedia('(pointer: fine)').matches){
+      card.addEventListener('mousemove',e=>{
+        const r=card.getBoundingClientRect();
+        const x=(e.clientX-r.left)/r.width-.5;
+        const y=(e.clientY-r.top)/r.height-.5;
+        card.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg)`;
+      });
+      card.addEventListener('mouseleave',()=>{card.style.transform='rotateY(0deg) rotateX(0deg)';});
+    }
+
+    document.getElementById('btn-another').addEventListener('click',()=>{
+      input.value='';
+      setUrlId(null);
+      openModal();
+    });
+    document.getElementById('btn-vcard').addEventListener('click',()=>downloadVCard(member));
+    const shareBtn=document.getElementById('btn-share');
+    shareBtn.addEventListener('click',async()=>{
+      const shareUrl=window.location.href;
+      track('verify_share',{member_id:member.id});
+      if(navigator.share){
+        try{await navigator.share({title:`Verified: ${member.name}`,url:shareUrl});return;}catch(_){}
+      }
+      try{
+        await navigator.clipboard.writeText(shareUrl);
+        const orig=shareBtn.textContent;
+        shareBtn.textContent='Link copied!';
+        setTimeout(()=>{shareBtn.textContent=orig;},2000);
+      }catch(_){
+        prompt('Copy verification link:',shareUrl);
+      }
+    });
+  }
+
+  function renderInvalid(rawId){
+    resultState.innerHTML=`
+      <div class="error-card shake">
+        <div class="err-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        </div>
+        <h2 class="err-title">No member found</h2>
+        <p class="err-msg">We could not find a Board Committee record matching <strong>${esc(rawId||'that ID')}</strong>. Please check the ID printed on the card and try again.</p>
+        <button type="button" class="btn-sec gold-solid" id="btn-retry">Try Another ID</button>
+      </div>
+    `;
+    showPanel(resultState);
+    setUrlId(rawId);
+    track('verify_fail',{query_length:(rawId||'').length});
+    document.getElementById('btn-retry').addEventListener('click',()=>{
+      input.value=rawId;
+      openModal();
+    });
+  }
+
+  async function runVerification(rawInput,source){
+    const normalized=String(rawInput||'').trim().toUpperCase();
+    if(!normalized)return;
+    closeModal();
+    track('verify_attempt',{source:source||'manual'});
+    showPanel(scanState);
+
+    const steps=['Authenticating…','Checking records…','Verifying…'];
+    const delay=reducedMotion?120:480;
+    scanBar.style.width='15%';
+    scanStatus.textContent=steps[0];
+
+    const dataPromise=loadMembers().catch(()=>[]);
+
+    await new Promise(r=>setTimeout(r,delay));
+    scanBar.style.width='58%';
+    scanStatus.textContent=steps[1];
+
+    await new Promise(r=>setTimeout(r,delay));
+    scanBar.style.width='100%';
+    scanStatus.textContent=steps[2];
+
+    const members=await dataPromise;
+    await new Promise(r=>setTimeout(r,delay));
+
+    const match=members.find(m=>String(m.id||'').trim().toUpperCase()===normalized);
+    if(match)renderValid(match);
+    else renderInvalid(normalized);
+  }
+
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    runVerification(input.value,'manual');
+  });
+
+  // Deep link auto-run
+  const params=new URLSearchParams(window.location.search);
+  const deepId=params.get('id');
+  if(deepId&&deepId.trim()){
+    input.value=deepId.trim().toUpperCase();
+    runVerification(deepId,'deeplink');
+  }
+})();
+</script>
+</body>
+</html>

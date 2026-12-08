@@ -308,6 +308,27 @@ nav.scrolled{background:rgba(10,10,10,.93);backdrop-filter:blur(14px);padding:14
 .nav-links a:hover::after{width:100%;}
 .nav-cta{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dark);background:var(--gold);padding:11px 24px;text-decoration:none;transition:all .3s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);}
 .nav-cta:hover{background:var(--gold2);}
+.nav-verify{display:inline-flex;align-items:center;gap:6px;color:var(--text)!important;}
+.nav-verify svg{width:12px;height:12px;stroke:var(--gold);fill:none;stroke-width:1.8;flex-shrink:0;}
+.nav-verify-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);animation:navVerifyPulse 2s ease-in-out infinite;flex-shrink:0;}
+@keyframes navVerifyPulse{0%,100%{opacity:.45;transform:scale(.85);}50%{opacity:1;transform:scale(1.2);}}
+.nav-right-group{display:flex;align-items:center;gap:14px;}
+.nav-hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;background:transparent;border:.5px solid var(--border);cursor:pointer;padding:8px;z-index:1002;}
+.nav-hamburger span{display:block;width:100%;height:1px;background:var(--text);transition:transform .3s,opacity .3s;}
+.nav-hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.nav-hamburger.open span:nth-child(2){opacity:0;}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+#mobile-menu{display:none;position:fixed;inset:0;z-index:999;background:rgba(6,8,16,.97);backdrop-filter:blur(18px);flex-direction:column;justify-content:center;align-items:center;gap:22px;padding:80px 24px 100px;opacity:0;pointer-events:none;transition:opacity .3s ease;}
+#mobile-menu.open{display:flex;opacity:1;pointer-events:auto;}
+#mobile-menu a{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.14em;color:var(--text);text-decoration:none;transition:color .25s;}
+#mobile-menu a:hover{color:var(--gold);}
+#mobile-menu .mm-verify{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border:1px solid rgba(201,168,76,.45);background:rgba(201,168,76,.08);color:var(--gold);font-size:24px;margin-bottom:8px;}
+#mobile-menu .mm-verify svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.8;}
+#mobile-menu .mm-cta{margin-top:10px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--dark);background:var(--gold);padding:13px 28px;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);}
+.mobile-verify-pill{display:none;}
+.hero-verify-strip{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);z-index:12;display:inline-flex;align-items:center;gap:10px;padding:9px 18px;background:rgba(10,12,20,.72);backdrop-filter:blur(10px);border:.5px solid rgba(201,168,76,.35);border-radius:999px;color:rgba(245,240,232,.78);font-size:10px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:border-color .3s,background .3s,transform .3s;}
+.hero-verify-strip span{color:var(--gold);font-weight:500;}
+.hero-verify-strip:hover{border-color:var(--gold);background:rgba(201,168,76,.12);transform:translateX(-50%) translateY(-2px);}
 
 /* ═══ HERO OVERRIDES ═══ */
 #vesa-hero{border-radius:0!important;height:100vh!important;min-height:640px;}
@@ -621,6 +642,12 @@ footer{background:var(--dark);padding:56px 48px 28px;border-top:.5px solid var(-
 @media(max-width:900px){
   nav{padding:16px 20px;}
   .nav-links{display:none;}
+  .nav-cta{display:none;}
+  .nav-hamburger{display:flex;}
+  .mobile-verify-pill{display:inline-flex;align-items:center;gap:7px;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:990;padding:10px 16px;background:rgba(10,12,20,.92);backdrop-filter:blur(12px);border:1px solid rgba(201,168,76,.55);border-radius:999px;color:var(--gold);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.55),0 0 18px rgba(201,168,76,.16);}
+  .hero-verify-strip{bottom:auto;top:82px;font-size:9px;padding:8px 14px;}
+  .hero-badge{left:20px;bottom:24px;}
+  .hero-scroll-hint{display:none;}
   .dna-sticky{flex-direction:column;}
   .dna-canvas-side{width:100%;height:40%;}
   .dna-content-side{width:100%;height:60%;padding:20px;}
@@ -702,9 +729,28 @@ footer{background:var(--dark);padding:56px 48px 28px;border-top:.5px solid var(-
     <li><a href="#pulse-entry">Pulse</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a href="/pulse.html">The Pulse</a></li>
+    <li><a href="/verifications/" class="nav-verify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Verify<span class="nav-verify-dot" aria-hidden="true"></span></a></li>
   </ul>
-  <a href="https://wa.me/919226634637" class="nav-cta">Get a Quote</a>
+  <div class="nav-right-group">
+    <a href="https://wa.me/919226634637" class="nav-cta">Get a Quote</a>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
+
+<div id="mobile-menu" aria-hidden="true">
+  <a href="/verifications/" class="mm-verify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Verify Member<span class="nav-verify-dot" aria-hidden="true"></span></a>
+  <a href="#services" class="mm-link">Services</a>
+  <a href="#packages" class="mm-link">Packages</a>
+  <a href="#portfolio-section" class="mm-link">Portfolio</a>
+  <a href="#process" class="mm-link">Process</a>
+  <a href="#contact" class="mm-link">Contact</a>
+  <a href="/pulse.html" class="mm-link">The Pulse</a>
+  <a href="https://wa.me/919226634637" class="mm-cta">Get a Quote</a>
+</div>
+
+<a href="/verifications/" class="mobile-verify-pill" aria-label="Verify Board Committee Member">✓ Verify Member</a>
 
 <!-- HERO -->
 <div id="hero-scroll-wrap">
@@ -766,6 +812,7 @@ footer{background:var(--dark);padding:56px 48px 28px;border-top:.5px solid var(-
   </div>
 
   <div class="hero-badge"><p class="hero-tagline">Defining Brands</p></div>
+  <a href="/verifications/" class="hero-verify-strip">Scanned a card? <span>Verify a member →</span></a>
   <div class="hero-scroll-hint"><div class="scroll-pulse"></div>Scroll</div>
 </div>
 
@@ -2583,6 +2630,7 @@ fillBelt('beltBottom',bottomCards);
       <a href="#services">Services</a><a href="#work">Work</a>
       <a href="#packages">Packages</a><a href="#contact">Contact</a>
       <a href="/pulse.html">The Pulse</a>
+      <a href="/verifications/">Verify</a>
     </div>
   </div>
   <div class="foot-terms" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
@@ -2625,6 +2673,23 @@ document.querySelectorAll('a,button,.svc-sub-item,.p-item,.pkg-svc-header,.pkg-o
 
 /* ══ NAV SCROLL ══ */
 window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>60));
+
+/* ══ MOBILE MENU ══ */
+(function(){
+  const btn=document.getElementById('nav-hamburger');
+  const menu=document.getElementById('mobile-menu');
+  if(!btn||!menu)return;
+  function toggle(force){
+    const open=typeof force==='boolean'?force:!menu.classList.contains('open');
+    menu.classList.toggle('open',open);
+    btn.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',String(open));
+    menu.setAttribute('aria-hidden',String(!open));
+    document.body.style.overflow=open?'hidden':'';
+  }
+  btn.addEventListener('click',()=>toggle());
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>toggle(false)));
+})();
 
 /* ══ SCROLL REVEAL ══ */
 const revEls=document.querySelectorAll('.reveal');
