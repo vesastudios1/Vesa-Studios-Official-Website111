@@ -439,20 +439,9 @@
         position: fixed; width: 34px; height: 34px; border: 1px solid rgba(200,169,110,.45);
         border-radius: 50%; pointer-events: none; z-index: 99998; transform: translate(-50%,-50%);
         transition: width .25s, height .25s, background .2s, border-color .2s;
-        display: flex; align-items: center; justify-content: center;
-      }
-      #cur-label {
-        font-family: 'DM Sans', sans-serif; font-size: 8.5px; font-weight: 700;
-        letter-spacing: .18em; color: #0a0a0a; opacity: 0; transition: opacity .18s;
       }
       body.hov #cur { width: 18px; height: 18px; }
       body.hov #cur-ring { width: 52px; height: 52px; }
-      body.cur-mode-label #cur { width: 0; height: 0; opacity: 0; }
-      body.cur-mode-label #cur-ring {
-        width: 56px; height: 56px; background: rgba(200,169,110,.94);
-        border-color: #e8d5a3; box-shadow: 0 4px 18px rgba(200,169,110,.35);
-      }
-      body.cur-mode-label #cur-label { opacity: 1; }
     }
     @media (pointer: coarse) { #cur, #cur-ring { display: none !important; } }
 
@@ -475,10 +464,6 @@
       position: relative; z-index: 2; text-align: center; max-width: 680px; margin: 0 auto 38px;
     }
     .bc-header .block-num { display: block; margin-bottom: 8px; }
-    .bc-sub {
-      font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--accent); margin-top: 10px; opacity: .9;
-    }
     .bc-controls-bar {
       display: flex; justify-content: center; gap: 10px; margin-top: 16px; flex-wrap: wrap;
     }
@@ -539,20 +524,14 @@
       position: relative; transform-style: preserve-3d;
       will-change: transform;
       border-radius: 16px;
-      box-shadow: var(--sx, 0px) var(--sy, 18px) 38px rgba(0,0,0,.72), 0 0 0 1px rgba(200,169,110,.28);
+      border: 1px solid rgba(200,169,110,.32);
+      box-shadow: var(--sx, 0px) var(--sy, 18px) 38px rgba(0,0,0,.72), 0 0 0 1px rgba(200,169,110,.18);
       transition: transform .72s cubic-bezier(.22,1.28,.36,1), box-shadow .25s ease;
     }
     .bc-card.tilting { transition: box-shadow .12s ease; }
 
-    /* Physical PVC Edge Thickness */
-    .bc-card::before {
-      content: ''; position: absolute; inset: 0; border-radius: 16px;
-      background: linear-gradient(135deg, #8b7038, #1a1712 45%, #c8a96e 85%, #3a3020);
-      transform: translateZ(-3px); pointer-events: none;
-    }
-
     .bc-face {
-      position: absolute; inset: 0; border-radius: 16px; overflow: hidden;
+      position: absolute; inset: 0; border-radius: 15px; overflow: hidden;
       backface-visibility: hidden; -webkit-backface-visibility: hidden;
       background:
         repeating-linear-gradient(135deg, rgba(200,169,110,.032) 0 1px, transparent 1px 7px),
@@ -563,10 +542,13 @@
       transform-style: preserve-3d;
     }
     .bc-face::after {
-      content: ''; position: absolute; inset: 8px; border-radius: 12px;
+      content: ''; position: absolute; inset: 8px; border-radius: 11px;
       border: 1px solid rgba(200,169,110,.22); pointer-events: none;
     }
-    .bc-back { transform: rotateY(180deg); padding: 17px 18px 13px; }
+    .bc-front { transform: rotateY(0deg) translateZ(1px); }
+    .bc-back { transform: rotateY(180deg) translateZ(1px); padding: 17px 18px 13px; }
+    .bc-qr-col { display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; }
+    .bc-scan-lbl { font-size: 6px; letter-spacing: .2em; text-transform: uppercase; color: #c8a96e; }
 
     /* Specular Glare + Holographic Foil + Periodic Shine */
     .bc-glare {
@@ -730,28 +712,6 @@
       100% { transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(0); opacity: 0; }
     }
 
-    /* Inspect Fullscreen Modal */
-    #bc-inspect-modal {
-      display: none; position: fixed; inset: 0; z-index: 5000;
-      background: rgba(6,7,12,.88); backdrop-filter: blur(18px);
-      flex-direction: column; align-items: center; justify-content: center; padding: 24px;
-    }
-    #bc-inspect-modal.open { display: flex; }
-    .bc-inspect-stage {
-      width: min(320px, 78vw); aspect-ratio: 54 / 85.6;
-      perspective: 1400px; touch-action: none;
-    }
-    .bc-inspect-hint {
-      margin-top: 22px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
-      color: rgba(245,240,232,.55); text-align: center;
-    }
-    .bc-inspect-close {
-      position: fixed; top: 22px; right: 24px; width: 42px; height: 42px;
-      border-radius: 50%; background: rgba(18,17,14,.9); border: 1px solid rgba(200,169,110,.45);
-      color: #f5f0e8; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center;
-    }
-    .bc-inspect-close:hover { border-color: #c8a96e; color: #c8a96e; }
-
     /* Mobile Swipeable Carousel */
     @media (max-width: 768px) {
       .bc-section { width: 100%; margin-left: 0; transform: none; padding: 36px 0 42px; }
@@ -794,7 +754,7 @@
 <body>
 
   <div id="cur" aria-hidden="true"></div>
-  <div id="cur-ring" aria-hidden="true"><span id="cur-label"></span></div>
+  <div id="cur-ring" aria-hidden="true"></div>
 
   <!-- TOP NAV -->
   <nav class="topnav">
@@ -1266,7 +1226,6 @@
         <div class="bc-header">
           <span class="block-num">03</span>
           <h2 class="block-heading">Official <em>Board Committee</em></h2>
-          <p class="bc-sub">Tap a card to flip it &bull; Drag to rotate</p>
           <div class="bc-controls-bar">
             <button type="button" class="bc-gyro-btn" id="bc-gyro-btn">Enable Tilt Gyroscope</button>
           </div>
@@ -1371,13 +1330,6 @@
     if (['terms', 'privacy', 'about'].includes(hash)) switchTab(hash);
   </script>
 
-  <!-- FULLSCREEN INSPECT MODAL -->
-  <div id="bc-inspect-modal" role="dialog" aria-modal="true" aria-label="3D Card Inspector">
-    <button type="button" class="bc-inspect-close" id="bc-inspect-close" aria-label="Close inspector">&times;</button>
-    <div class="bc-inspect-stage" id="bc-inspect-stage"></div>
-    <p class="bc-inspect-hint">Drag to rotate 360&deg; &bull; Scroll or pinch to zoom &bull; Double-tap to flip &bull; ESC to close</p>
-  </div>
-
   <script>
   (function() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1386,7 +1338,6 @@
     /* ── Custom Cursor ── */
     const cur = document.getElementById('cur');
     const ring = document.getElementById('cur-ring');
-    const curLabel = document.getElementById('cur-label');
     if (isFine && cur && ring) {
       document.body.classList.add('bc-cursor-active');
       let cx = 0, cy = 0, rx = 0, ry = 0;
@@ -1398,19 +1349,12 @@
         requestAnimationFrame(animCur);
       })();
       document.addEventListener('mouseover', e => {
-        if (e.target.closest('.bc-inspect-stage')) {
-          document.body.classList.add('cur-mode-label'); curLabel.textContent = 'DRAG';
-        } else if (e.target.closest('.bc-card-wrap')) {
-          document.body.classList.add('cur-mode-label'); curLabel.textContent = 'FLIP';
-        } else if (e.target.closest('a,button')) {
+        if (e.target.closest('a,button,.bc-card-wrap')) {
           document.body.classList.add('hov');
         }
       });
       document.addEventListener('mouseout', e => {
-        if (e.target.closest('.bc-inspect-stage,.bc-card-wrap')) {
-          document.body.classList.remove('cur-mode-label'); curLabel.textContent = '';
-        }
-        if (e.target.closest('a,button')) {
+        if (e.target.closest('a,button,.bc-card-wrap')) {
           document.body.classList.remove('hov');
         }
       });
@@ -1490,6 +1434,7 @@
               <div class="bc-logo-lg">VESA<span>.</span></div>
               <div class="bc-top-right">
                 <div class="bc-top-brand">VESA <span>STUDIOS</span></div>
+                <div class="bc-top-sub">BOARD COMMITTEE</div>
               </div>
             </div>
             <div class="bc-back-title">Board Committee Member</div>
@@ -1503,13 +1448,16 @@
                 <div class="bc-sig-line"></div>
                 <div class="bc-sig-lbl">AUTHORISED SIGNATORY</div>
               </div>
-              <div class="bc-qr-box">
-                <img src="/assets/members/qr-vesa.png" alt="Verification QR" loading="lazy">
-                <div class="bc-qr-laser"></div>
+              <div class="bc-qr-col">
+                <div class="bc-scan-lbl">SCAN TO VERIFY</div>
+                <div class="bc-qr-box">
+                  <img src="/assets/members/qr-vesa.png" alt="Verification QR" loading="lazy">
+                  <div class="bc-qr-laser"></div>
+                </div>
               </div>
             </div>
             <div class="bc-back-foot">
-              <div class="bc-back-note">Property of Vesa Studios, Pune. If found, please return to the address above or visit vesastudios.site.</div>
+              <div class="bc-back-note">This card is the property of Vesa Studios. If found, please return or visit vesastudios.site.</div>
               <div class="bc-back-id">${esc(m.id)}</div>
             </div>
           </div>
@@ -1534,71 +1482,6 @@
       }
     }
 
-    /* ── Inspect Modal (360° Drag + Momentum + Zoom + Double-tap Flip) ── */
-    const modal = document.getElementById('bc-inspect-modal');
-    const stage = document.getElementById('bc-inspect-stage');
-    const closeInspectBtn = document.getElementById('bc-inspect-close');
-    let inspectActive = false, rotX = 0, rotY = 0, velX = 0, velY = 0, zoom = 1, flippedInspect = false;
-    let dragging = false, lastX = 0, lastY = 0, lastTap = 0, inspectRAF = 0;
-
-    function updateInspectTransform() {
-      const card = stage.querySelector('.bc-card');
-      if (card) {
-        card.style.transform = `scale(${zoom}) rotateX(${rotX}deg) rotateY(${rotY + (flippedInspect ? 180 : 0)}deg)`;
-      }
-    }
-    function inspectLoop() {
-      if (!inspectActive) return;
-      if (!dragging) {
-        rotY += velX; rotX += velY;
-        velX *= 0.94; velY *= 0.94;
-        rotX = Math.max(-75, Math.min(75, rotX));
-        updateInspectTransform();
-      }
-      inspectRAF = requestAnimationFrame(inspectLoop);
-    }
-    function openInspect(member) {
-      stage.innerHTML = buildCardHTML(member);
-      const card = stage.querySelector('.bc-card');
-      if (card) card.classList.add('tilting');
-      rotX = 4; rotY = -8; velX = 0; velY = 0; zoom = 1; flippedInspect = false;
-      inspectActive = true;
-      modal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      inspectLoop();
-    }
-    function closeInspect() {
-      inspectActive = false;
-      cancelAnimationFrame(inspectRAF);
-      modal.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-    closeInspectBtn.addEventListener('click', closeInspect);
-    modal.addEventListener('click', e => { if (e.target === modal) closeInspect(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && inspectActive) closeInspect(); });
-
-    stage.addEventListener('pointerdown', e => {
-      const now = Date.now();
-      if (now - lastTap < 280) { flippedInspect = !flippedInspect; flipBurst(stage); updateInspectTransform(); }
-      lastTap = now;
-      dragging = true; lastX = e.clientX; lastY = e.clientY;
-      stage.setPointerCapture(e.pointerId);
-    });
-    stage.addEventListener('pointermove', e => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX, dy = e.clientY - lastY;
-      velX = dx * 0.45; velY = -dy * 0.45;
-      rotY += velX; rotX = Math.max(-75, Math.min(75, rotX + velY));
-      lastX = e.clientX; lastY = e.clientY;
-      updateInspectTransform();
-    });
-    stage.addEventListener('pointerup', () => { dragging = false; });
-    stage.addEventListener('wheel', e => {
-      e.preventDefault();
-      zoom = Math.max(0.75, Math.min(1.65, zoom - e.deltaY * 0.001));
-      updateInspectTransform();
-    }, { passive: false });
-
     /* ── Load & Bind Cards ── */
     fetch('/data/board-cards.json')
       .then(r => r.json())
@@ -1615,12 +1498,11 @@
 
           slot.innerHTML = `
             <div class="bc-bob">
-              <div class="bc-card-wrap" tabindex="0" role="button" aria-pressed="false" aria-label="${esc(m.name)}, ${esc(m.designation)} — Press Enter to flip">
+              <div class="bc-card-wrap" tabindex="0" role="button" aria-pressed="false" aria-label="${esc(m.name)}, ${esc(m.designation)}">
                 ${buildCardHTML(m)}
               </div>
             </div>
             <div class="bc-card-actions">
-              <button type="button" class="bc-chip-btn bc-btn-inspect">Inspect 3D</button>
               <a href="/verifications/?id=${encodeURIComponent(m.id)}" class="bc-chip-btn bc-chip-verify">Verify &rarr;</a>
             </div>
           `;
@@ -1629,7 +1511,7 @@
 
           const wrap = slot.querySelector('.bc-card-wrap');
           const card = slot.querySelector('.bc-card');
-          let flipped = false, pressTimer = null, longPressed = false;
+          let flipped = false;
 
           function applyTilt(nx, ny) {
             if (reduced) return;
@@ -1672,25 +1554,18 @@
             resetTilt();
           });
 
-          // Touch drag tilt + long-press inspect
-          wrap.addEventListener('touchstart', e => {
-            longPressed = false;
-            pressTimer = setTimeout(() => { longPressed = true; openInspect(m); }, 480);
-          }, { passive: true });
           wrap.addEventListener('touchmove', e => {
-            clearTimeout(pressTimer);
             const t = e.touches[0], r = wrap.getBoundingClientRect();
             applyTilt(Math.max(-0.5, Math.min(0.5, (t.clientX - r.left) / r.width - 0.5)), Math.max(-0.5, Math.min(0.5, (t.clientY - r.top) / r.height - 0.5)));
           }, { passive: true });
-          wrap.addEventListener('touchend', () => { clearTimeout(pressTimer); resetTilt(); });
+          wrap.addEventListener('touchend', () => { resetTilt(); });
 
-          wrap.addEventListener('click', () => { if (!longPressed) toggleFlip(); });
+          wrap.addEventListener('click', toggleFlip);
           wrap.addEventListener('keydown', e => {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlip(); }
             if (e.key === 'ArrowRight' && slots[idx + 1]) slots[idx + 1].querySelector('.bc-card-wrap').focus();
             if (e.key === 'ArrowLeft' && slots[idx - 1]) slots[idx - 1].querySelector('.bc-card-wrap').focus();
           });
-          slot.querySelector('.bc-btn-inspect').addEventListener('click', () => openInspect(m));
         });
 
         /* ── Scroll Intro Fan-out ── */
