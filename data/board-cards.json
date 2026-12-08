@@ -1,0 +1,57 @@
+[
+  {
+    "id": "VESA-BCM-001",
+    "name": "Vedant Baviskar",
+    "designation": "CEO & Founder",
+    "initials": "VB",
+    "photo": "/assets/members/vesa-bcm-001.jpg",
+    "dob": "XX / XX / XXXX",
+    "phone": "+91 XXXXXXXXXX",
+    "email": "superadmin@vesastudios.site",
+    "address": "XXXXX XXXXXXXXX X-XXX, XXXXXXX XXXXX, Pune, Maharashtra – 41XXXX"
+  },
+  {
+    "id": "VESA-BCM-005",
+    "name": "Shreyash Dixit",
+    "designation": "Co-Founder",
+    "initials": "SD",
+    "photo": "/assets/members/vesa-bcm-005.jpg",
+    "dob": "XX / XX / XXXX",
+    "phone": "+91 XXXXXXXXXX",
+    "email": "shreyash@vesastudios.site",
+    "address": "XXXXX XXXX, Pune, Maharashtra – 41XXXX"
+  },
+  {
+    "id": "VESA-BCM-003",
+    "name": "Sambhav Rathod",
+    "designation": "Chief Operating Officer",
+    "initials": "SR",
+    "photo": "/assets/members/vesa-bcm-003.jpg",
+    "dob": "XX / XX / XXXX",
+    "phone": "+91 XXXXXXXXXX",
+    "email": "sambhav@vesastudios.site",
+    "address": "XXXXXXXX, Pune, Maharashtra – 41XXXX"
+  },
+  {
+    "id": "VESA-BCM-002",
+    "name": "Siya Jakhotiya",
+    "designation": "Chief Financial Officer",
+    "initials": "SJ",
+    "photo": "/assets/members/vesa-bcm-002.jpg",
+    "dob": "XX / XX / XXXX",
+    "phone": "+91 XXXXXXXXXX",
+    "email": "siya@vesastudios.site",
+    "address": "XXXXXXX, Pune, Maharashtra – 41XXXX"
+  },
+  {
+    "id": "VESA-BCM-004",
+    "name": "Ayush Patankar",
+    "designation": "Chief Technical Officer",
+    "initials": "AP",
+    "photo": "/assets/members/vesa-bcm-004.jpg",
+    "dob": "XX / XX / XXXX",
+    "phone": "+91 XXXXXXXXXX",
+    "email": "ayush@vesastudios.site",
+    "address": "XXXXXX XXXXXXXXX, Pune, Maharashtra – 41XXXX"
+  }
+]

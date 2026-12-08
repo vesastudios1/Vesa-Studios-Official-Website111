@@ -62,5 +62,21 @@
       "linkedin": "",
       "website": "https://vesastudios.site"
     }
+  },
+  {
+    "id": "VESA-BCM-005",
+    "name": "Shreyash Dixit",
+    "designation": "Co-Founder",
+    "organization": "Vesa Studios Board Committee",
+    "photo": "/assets/members/vesa-bcm-005.jpg",
+    "memberSince": "2025-01",
+    "status": "active",
+    "bio": "Co-Founder at Vesa Studios. Leads creative direction, brand architecture, and studio client experience.",
+    "contact": {
+      "email": "shreyash@vesastudios.site",
+      "phone": "",
+      "linkedin": "",
+      "website": "https://vesastudios.site"
+    }
   }
 ]

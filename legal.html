@@ -48,7 +48,7 @@
 <!-- Preconnects + Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -425,6 +425,353 @@
       .tab-btn { font-size: 0.68rem; padding: 12px 8px; }
       .cta-block { padding: 36px 24px; }
     }
+
+    /* ══ CUSTOM CURSOR (DESKTOP FINE POINTER) ══ */
+    @media (pointer: fine) {
+      body.bc-cursor-active { cursor: none; }
+      body.bc-cursor-active a, body.bc-cursor-active button { cursor: none; }
+      #cur {
+        position: fixed; width: 9px; height: 9px; background: #c8a96e; border-radius: 50%;
+        pointer-events: none; z-index: 99999; transform: translate(-50%,-50%);
+        transition: width .22s, height .22s, opacity .2s; mix-blend-mode: difference;
+      }
+      #cur-ring {
+        position: fixed; width: 34px; height: 34px; border: 1px solid rgba(200,169,110,.45);
+        border-radius: 50%; pointer-events: none; z-index: 99998; transform: translate(-50%,-50%);
+        transition: width .25s, height .25s, background .2s, border-color .2s;
+        display: flex; align-items: center; justify-content: center;
+      }
+      #cur-label {
+        font-family: 'DM Sans', sans-serif; font-size: 8.5px; font-weight: 700;
+        letter-spacing: .18em; color: #0a0a0a; opacity: 0; transition: opacity .18s;
+      }
+      body.hov #cur { width: 18px; height: 18px; }
+      body.hov #cur-ring { width: 52px; height: 52px; }
+      body.cur-mode-label #cur { width: 0; height: 0; opacity: 0; }
+      body.cur-mode-label #cur-ring {
+        width: 56px; height: 56px; background: rgba(200,169,110,.94);
+        border-color: #e8d5a3; box-shadow: 0 4px 18px rgba(200,169,110,.35);
+      }
+      body.cur-mode-label #cur-label { opacity: 1; }
+    }
+    @media (pointer: coarse) { #cur, #cur-ring { display: none !important; } }
+
+    /* ══ BOARD COMMITTEE 3D CARDS ══ */
+    .bc-section {
+      position: relative;
+      width: min(1160px, calc(100vw - 40px));
+      margin: 72px 0 80px 50%;
+      transform: translateX(-50%);
+      padding: 48px 20px 56px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    #bc-particles {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; opacity: .75;
+    }
+    .bc-header {
+      position: relative; z-index: 2; text-align: center; max-width: 680px; margin: 0 auto 38px;
+    }
+    .bc-header .block-num { display: block; margin-bottom: 8px; }
+    .bc-sub {
+      font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); margin-top: 10px; opacity: .9;
+    }
+    .bc-controls-bar {
+      display: flex; justify-content: center; gap: 10px; margin-top: 16px; flex-wrap: wrap;
+    }
+    .bc-gyro-btn {
+      display: none; align-items: center; gap: 6px; padding: 7px 14px;
+      background: rgba(200,169,110,.1); border: 1px solid rgba(200,169,110,.35);
+      border-radius: 999px; color: var(--accent); font-size: 11px; letter-spacing: .12em;
+      text-transform: uppercase; cursor: pointer;
+    }
+    @media (pointer: coarse) { .bc-gyro-btn.available { display: inline-flex; } }
+
+    .bc-deck {
+      position: relative; z-index: 2;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 34px 28px;
+      perspective: 1600px; transform-style: preserve-3d;
+    }
+    .bc-slot {
+      width: 268px; flex: 0 0 268px;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      transition: opacity .35s ease, transform .45s cubic-bezier(.22,1,.36,1), filter .35s ease;
+    }
+    .bc-deck.has-active .bc-slot:not(.is-active) {
+      opacity: .56; transform: scale(.95) translateZ(-28px); filter: saturate(.75);
+    }
+
+    /* Scroll intro stacked -> fanned */
+    .bc-slot.pre-intro {
+      opacity: 0;
+      transform: translate3d(var(--ix, 0px), var(--iy, 40px), -180px) rotateZ(var(--ir, 0deg)) scale(.82);
+    }
+    .bc-slot.fanned {
+      opacity: 1;
+      transform: translate3d(0,0,0) rotateZ(0deg) scale(1);
+      transition: opacity .65s ease var(--delay, 0ms), transform .9s cubic-bezier(.34,1.45,.64,1) var(--delay, 0ms), filter .35s ease;
+    }
+
+    .bc-bob {
+      width: 100%;
+      animation: bcBob 5.5s ease-in-out var(--bob-delay, 0s) infinite;
+      transform-style: preserve-3d;
+    }
+    .bc-slot.is-active .bc-bob { animation-play-state: paused; }
+    @keyframes bcBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .bc-card-wrap {
+      width: 100%; aspect-ratio: 54 / 85.6;
+      position: relative; perspective: 1200px;
+      outline: none; border-radius: 16px;
+      user-select: none; -webkit-user-select: none; touch-action: pan-y;
+    }
+    .bc-card-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+
+    .bc-card {
+      width: 100%; height: 100%;
+      position: relative; transform-style: preserve-3d;
+      will-change: transform;
+      border-radius: 16px;
+      box-shadow: var(--sx, 0px) var(--sy, 18px) 38px rgba(0,0,0,.72), 0 0 0 1px rgba(200,169,110,.28);
+      transition: transform .72s cubic-bezier(.22,1.28,.36,1), box-shadow .25s ease;
+    }
+    .bc-card.tilting { transition: box-shadow .12s ease; }
+
+    /* Physical PVC Edge Thickness */
+    .bc-card::before {
+      content: ''; position: absolute; inset: 0; border-radius: 16px;
+      background: linear-gradient(135deg, #8b7038, #1a1712 45%, #c8a96e 85%, #3a3020);
+      transform: translateZ(-3px); pointer-events: none;
+    }
+
+    .bc-face {
+      position: absolute; inset: 0; border-radius: 16px; overflow: hidden;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      background:
+        repeating-linear-gradient(135deg, rgba(200,169,110,.032) 0 1px, transparent 1px 7px),
+        radial-gradient(circle at 25% 18%, rgba(200,169,110,.08), transparent 55%),
+        linear-gradient(165deg, #161511 0%, #0d0c0a 60%, #14120d 100%);
+      padding: 18px 18px 14px;
+      display: flex; flex-direction: column;
+      transform-style: preserve-3d;
+    }
+    .bc-face::after {
+      content: ''; position: absolute; inset: 8px; border-radius: 12px;
+      border: 1px solid rgba(200,169,110,.22); pointer-events: none;
+    }
+    .bc-back { transform: rotateY(180deg); padding: 17px 18px 13px; }
+
+    /* Specular Glare + Holographic Foil + Periodic Shine */
+    .bc-glare {
+      position: absolute; inset: 0; border-radius: 16px; pointer-events: none; z-index: 20;
+      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,248,225,.24) 0%, rgba(200,169,110,.08) 28%, transparent 62%);
+      opacity: var(--go, 0); mix-blend-mode: screen; transition: opacity .25s ease;
+    }
+    .bc-holo {
+      position: absolute; inset: 0; border-radius: 16px; pointer-events: none; z-index: 19;
+      background: linear-gradient(var(--ha, 125deg),
+        transparent 15%,
+        rgba(200,169,110,.14) 32%,
+        rgba(120,220,255,.11) 46%,
+        rgba(232,213,163,.16) 58%,
+        rgba(255,170,210,.09) 70%,
+        transparent 85%);
+      background-size: 200% 200%;
+      background-position: var(--gx, 50%) var(--gy, 50%);
+      opacity: var(--go, 0); mix-blend-mode: color-dodge; transition: opacity .25s ease;
+    }
+    .bc-shine {
+      position: absolute; top: -20%; left: -120%; width: 55%; height: 140%;
+      background: linear-gradient(105deg, transparent 20%, rgba(255,245,215,.11) 50%, transparent 80%);
+      transform: skewX(-18deg); pointer-events: none; z-index: 18;
+      animation: bcShine 6.5s ease-in-out var(--bob-delay, 0s) infinite;
+    }
+    @keyframes bcShine {
+      0%, 72% { left: -120%; }
+      92%, 100% { left: 165%; }
+    }
+
+    /* Card Header (Shared Front & Back) */
+    .bc-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding-bottom: 10px; border-bottom: 1px solid rgba(200,169,110,.38);
+      transform: translateZ(14px);
+    }
+    .bc-logo-lg {
+      font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
+      font-size: 24px; line-height: .9; letter-spacing: -.02em; color: #f6f2ea;
+    }
+    .bc-logo-lg span { color: #c8a96e; }
+    .bc-top-right { text-align: right; line-height: 1.25; }
+    .bc-top-brand {
+      font-size: 8.5px; letter-spacing: .24em; text-transform: uppercase; color: #f5f0e8;
+    }
+    .bc-top-brand span { color: #c8a96e; }
+    .bc-top-sub {
+      font-size: 7.2px; letter-spacing: .22em; text-transform: uppercase; color: #c8a96e; margin-top: 2px;
+    }
+
+    /* Front Body */
+    .bc-photo-box {
+      width: 58%; aspect-ratio: 316 / 389; margin: 16px auto 14px;
+      border-radius: 10px; border: 1.5px solid #c8a96e;
+      overflow: hidden; background: #14120e;
+      box-shadow: 0 10px 24px rgba(0,0,0,.55);
+      display: flex; align-items: center; justify-content: center;
+      transform: translateZ(24px);
+    }
+    .bc-photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .bc-avatar-fallback {
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at 50% 35%, rgba(200,169,110,.16), #0d0c0a 75%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 600; color: #c8a96e;
+      letter-spacing: .06em;
+    }
+    .bc-name {
+      font-family: 'Playfair Display', Georgia, serif; font-weight: 600;
+      font-size: 20px; line-height: 1.15; color: #f8f5ef; text-align: center;
+      transform: translateZ(18px);
+    }
+    .bc-role {
+      font-size: 8px; letter-spacing: .24em; text-transform: uppercase;
+      color: #c8a96e; text-align: center; margin-top: 5px; font-weight: 500;
+      transform: translateZ(16px);
+    }
+    .bc-front-foot {
+      margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(200,169,110,.26);
+      transform: translateZ(12px);
+    }
+    .bc-id-row { display: flex; justify-content: space-between; align-items: center; }
+    .bc-id-lbl { font-size: 7.5px; letter-spacing: .22em; color: #c8a96e; text-transform: uppercase; }
+    .bc-id-val {
+      font-family: 'DM Sans', monospace; font-size: 11px; letter-spacing: .16em;
+      color: #f5f0e8; font-weight: 500;
+    }
+    .bc-site-url {
+      text-align: center; font-size: 7px; letter-spacing: .26em;
+      color: rgba(245,240,232,.35); margin-top: 7px; text-transform: uppercase;
+    }
+
+    /* Back Body */
+    .bc-back-title {
+      font-family: 'Playfair Display', Georgia, serif; font-weight: 600;
+      font-size: 15px; color: #f6f2ea; margin: 10px 0 9px; transform: translateZ(16px);
+    }
+    .bc-field { margin-bottom: 7px; transform: translateZ(14px); }
+    .bc-f-lbl {
+      font-size: 6.8px; letter-spacing: .24em; text-transform: uppercase; color: #c8a96e; margin-bottom: 1px;
+    }
+    .bc-f-val {
+      font-size: 10px; line-height: 1.32; color: #ece6dc; font-weight: 400; word-break: break-word;
+    }
+    .bc-back-mid {
+      margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px;
+      padding-bottom: 8px; transform: translateZ(16px);
+    }
+    .bc-sig-wrap { flex: 1; }
+    .bc-sig-img { height: 26px; width: auto; display: block; margin-bottom: 3px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
+    .bc-sig-line { height: 1px; background: rgba(200,169,110,.45); margin-bottom: 4px; }
+    .bc-sig-lbl { font-size: 6.5px; letter-spacing: .22em; text-transform: uppercase; color: rgba(245,240,232,.45); }
+    .bc-qr-box {
+      position: relative; width: 58px; height: 58px; flex-shrink: 0;
+      border-radius: 6px; overflow: hidden; background: #f3efe6; padding: 3px;
+      box-shadow: 0 4px 12px rgba(0,0,0,.5);
+    }
+    .bc-qr-box img { width: 100%; height: 100%; display: block; object-fit: contain; }
+    .bc-qr-laser {
+      position: absolute; left: 2px; right: 2px; height: 2px;
+      background: linear-gradient(90deg, transparent, #c8a96e, #fff2c6, #c8a96e, transparent);
+      box-shadow: 0 0 8px #c8a96e;
+      animation: qrScan 2.8s ease-in-out infinite;
+    }
+    @keyframes qrScan {
+      0%, 100% { top: 4px; opacity: .25; }
+      50% { top: calc(100% - 6px); opacity: 1; }
+    }
+    .bc-back-foot {
+      border-top: 1px solid rgba(200,169,110,.22); padding-top: 7px;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 8px;
+      transform: translateZ(12px);
+    }
+    .bc-back-note { font-size: 6.2px; line-height: 1.35; color: rgba(245,240,232,.42); max-width: 62%; }
+    .bc-back-id { font-family: 'DM Sans', monospace; font-size: 8.5px; letter-spacing: .14em; color: #c8a96e; white-space: nowrap; }
+
+    /* Card Action Chips */
+    .bc-card-actions {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .bc-chip-btn {
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(18,17,14,.88); border: 1px solid rgba(200,169,110,.3);
+      color: rgba(245,240,232,.78); font-size: 10px; letter-spacing: .14em;
+      text-transform: uppercase; text-decoration: none; cursor: pointer;
+      transition: border-color .22s, color .22s, background .22s;
+    }
+    .bc-chip-btn:hover { border-color: #c8a96e; color: #c8a96e; background: rgba(200,169,110,.1); }
+    .bc-chip-verify { color: #c8a96e; border-color: rgba(200,169,110,.45); }
+
+    /* Flip burst particles */
+    .bc-burst-dot {
+      position: fixed; width: 5px; height: 5px; border-radius: 50%;
+      background: #e8d5a3; box-shadow: 0 0 8px #c8a96e;
+      pointer-events: none; z-index: 9999;
+      animation: burstFly .65s cubic-bezier(.16,1,.3,1) forwards;
+    }
+    @keyframes burstFly {
+      0% { transform: translate(-50%,-50%) scale(1); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(0); opacity: 0; }
+    }
+
+    /* Inspect Fullscreen Modal */
+    #bc-inspect-modal {
+      display: none; position: fixed; inset: 0; z-index: 5000;
+      background: rgba(6,7,12,.88); backdrop-filter: blur(18px);
+      flex-direction: column; align-items: center; justify-content: center; padding: 24px;
+    }
+    #bc-inspect-modal.open { display: flex; }
+    .bc-inspect-stage {
+      width: min(320px, 78vw); aspect-ratio: 54 / 85.6;
+      perspective: 1400px; touch-action: none;
+    }
+    .bc-inspect-hint {
+      margin-top: 22px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+      color: rgba(245,240,232,.55); text-align: center;
+    }
+    .bc-inspect-close {
+      position: fixed; top: 22px; right: 24px; width: 42px; height: 42px;
+      border-radius: 50%; background: rgba(18,17,14,.9); border: 1px solid rgba(200,169,110,.45);
+      color: #f5f0e8; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .bc-inspect-close:hover { border-color: #c8a96e; color: #c8a96e; }
+
+    /* Mobile Swipeable Carousel */
+    @media (max-width: 768px) {
+      .bc-section { width: 100%; margin-left: 0; transform: none; padding: 36px 0 42px; }
+      .bc-header { padding: 0 20px; }
+      .bc-deck {
+        flex-wrap: nowrap; justify-content: flex-start;
+        overflow-x: auto; scroll-snap-type: x mandatory;
+        padding: 16px 24px 24px; gap: 20px;
+        -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .bc-deck::-webkit-scrollbar { display: none; }
+      .bc-slot { flex: 0 0 250px; width: 250px; scroll-snap-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bc-bob, .bc-shine, .bc-qr-laser { animation: none !important; }
+      .bc-slot.pre-intro { transform: none; }
+      .bc-slot.fanned { transition: opacity .3s ease; }
+      .bc-card { transition: transform .35s ease; }
+    }
   </style>
 <!-- Schema.org JSON-LD -->
 <script type="application/ld+json">
@@ -445,6 +792,9 @@
 </script>
 </head>
 <body>
+
+  <div id="cur" aria-hidden="true"></div>
+  <div id="cur-ring" aria-hidden="true"><span id="cur-label"></span></div>
 
   <!-- TOP NAV -->
   <nav class="topnav">
@@ -910,8 +1260,22 @@
         </div>
       </div>
 
+      <!-- BOARD COMMITTEE ID CARDS -->
+      <div class="bc-section" id="board-cards-section">
+        <canvas id="bc-particles" aria-hidden="true"></canvas>
+        <div class="bc-header">
+          <span class="block-num">03</span>
+          <h2 class="block-heading">Official <em>Board Committee</em></h2>
+          <p class="bc-sub">Tap a card to flip it &bull; Drag to rotate</p>
+          <div class="bc-controls-bar">
+            <button type="button" class="bc-gyro-btn" id="bc-gyro-btn">Enable Tilt Gyroscope</button>
+          </div>
+        </div>
+        <div class="bc-deck" id="bc-deck" aria-label="Board Committee ID Cards"></div>
+      </div>
+
       <div class="article-block">
-        <span class="block-num">03</span>
+        <span class="block-num">04</span>
         <h2 class="block-heading">What We <em>Do</em></h2>
         <div class="block-body">
           <p>We offer six core services, designed to work independently or as a complete brand ecosystem:</p>
@@ -928,7 +1292,7 @@
       </div>
 
       <div class="article-block">
-        <span class="block-num">04</span>
+        <span class="block-num">05</span>
         <h2 class="block-heading">The <em>Pulse</em></h2>
         <div class="block-body">
           <p>Beyond client work, Vesa Studios publishes <strong>The Pulse</strong> — an independent digital newspaper covering technology, design, and ideas that shape the world of business and creativity.</p>
@@ -940,7 +1304,7 @@
       </div>
 
       <div class="article-block">
-        <span class="block-num">05</span>
+        <span class="block-num">06</span>
         <h2 class="block-heading">Get In <em>Touch</em></h2>
         <div class="block-body">
           <ul>
@@ -1005,6 +1369,373 @@
     // Handle hash on load
     const hash = window.location.hash.replace('#', '');
     if (['terms', 'privacy', 'about'].includes(hash)) switchTab(hash);
+  </script>
+
+  <!-- FULLSCREEN INSPECT MODAL -->
+  <div id="bc-inspect-modal" role="dialog" aria-modal="true" aria-label="3D Card Inspector">
+    <button type="button" class="bc-inspect-close" id="bc-inspect-close" aria-label="Close inspector">&times;</button>
+    <div class="bc-inspect-stage" id="bc-inspect-stage"></div>
+    <p class="bc-inspect-hint">Drag to rotate 360&deg; &bull; Scroll or pinch to zoom &bull; Double-tap to flip &bull; ESC to close</p>
+  </div>
+
+  <script>
+  (function() {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isFine = window.matchMedia('(pointer: fine)').matches;
+
+    /* ── Custom Cursor ── */
+    const cur = document.getElementById('cur');
+    const ring = document.getElementById('cur-ring');
+    const curLabel = document.getElementById('cur-label');
+    if (isFine && cur && ring) {
+      document.body.classList.add('bc-cursor-active');
+      let cx = 0, cy = 0, rx = 0, ry = 0;
+      document.addEventListener('mousemove', e => { cx = e.clientX; cy = e.clientY; });
+      (function animCur() {
+        rx += (cx - rx) * 0.18; ry += (cy - ry) * 0.18;
+        cur.style.left = cx + 'px'; cur.style.top = cy + 'px';
+        ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+        requestAnimationFrame(animCur);
+      })();
+      document.addEventListener('mouseover', e => {
+        if (e.target.closest('.bc-inspect-stage')) {
+          document.body.classList.add('cur-mode-label'); curLabel.textContent = 'DRAG';
+        } else if (e.target.closest('.bc-card-wrap')) {
+          document.body.classList.add('cur-mode-label'); curLabel.textContent = 'FLIP';
+        } else if (e.target.closest('a,button')) {
+          document.body.classList.add('hov');
+        }
+      });
+      document.addEventListener('mouseout', e => {
+        if (e.target.closest('.bc-inspect-stage,.bc-card-wrap')) {
+          document.body.classList.remove('cur-mode-label'); curLabel.textContent = '';
+        }
+        if (e.target.closest('a,button')) {
+          document.body.classList.remove('hov');
+        }
+      });
+    }
+
+    /* ── Ambient Gold Particles Behind Deck ── */
+    const pCanvas = document.getElementById('bc-particles');
+    if (pCanvas && !reduced) {
+      const ctx = pCanvas.getContext('2d');
+      let W = 0, H = 0, dots = [];
+      function resizeP() {
+        const dpr = window.devicePixelRatio || 1;
+        W = pCanvas.offsetWidth; H = pCanvas.offsetHeight;
+        if (!W || !H) return;
+        pCanvas.width = W * dpr; pCanvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        dots = Array.from({ length: 34 }, () => ({
+          x: Math.random() * W, y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.2, vy: -(Math.random() * 0.25 + 0.05),
+          r: Math.random() * 1.4 + 0.4, a: Math.random() * 0.45 + 0.1
+        }));
+      }
+      window.addEventListener('resize', resizeP);
+      resizeP();
+      (function drawP() {
+        if (W && H) {
+          ctx.clearRect(0, 0, W, H);
+          dots.forEach(d => {
+            d.x += d.vx; d.y += d.vy;
+            if (d.y < -4) { d.y = H + 4; d.x = Math.random() * W; }
+            ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(200,169,110,${d.a})`; ctx.fill();
+          });
+        }
+        requestAnimationFrame(drawP);
+      })();
+    }
+
+    /* ── Render Cards from /data/board-cards.json ── */
+    const deck = document.getElementById('bc-deck');
+    const section = document.getElementById('board-cards-section');
+    if (!deck || !section) return;
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function buildCardHTML(m) {
+      return `
+        <div class="bc-card">
+          <div class="bc-face bc-front">
+            <div class="bc-glare"></div><div class="bc-holo"></div><div class="bc-shine"></div>
+            <div class="bc-top">
+              <div class="bc-logo-lg">VESA<span>.</span></div>
+              <div class="bc-top-right">
+                <div class="bc-top-brand">VESA <span>STUDIOS</span></div>
+                <div class="bc-top-sub">BOARD COMMITTEE</div>
+              </div>
+            </div>
+            <div class="bc-photo-box">
+              <img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy"
+                   onerror="this.outerHTML='<div class=\\'bc-avatar-fallback\\'>${esc(m.initials)}</div>'">
+            </div>
+            <div class="bc-name">${esc(m.name)}</div>
+            <div class="bc-role">${esc(m.designation)}</div>
+            <div class="bc-front-foot">
+              <div class="bc-id-row">
+                <span class="bc-id-lbl">ID NO.</span>
+                <span class="bc-id-val">${esc(m.id)}</span>
+              </div>
+              <div class="bc-site-url">VESASTUDIOS.SITE</div>
+            </div>
+          </div>
+          <div class="bc-face bc-back">
+            <div class="bc-glare"></div><div class="bc-holo"></div><div class="bc-shine"></div>
+            <div class="bc-top">
+              <div class="bc-logo-lg">VESA<span>.</span></div>
+              <div class="bc-top-right">
+                <div class="bc-top-brand">VESA <span>STUDIOS</span></div>
+              </div>
+            </div>
+            <div class="bc-back-title">Board Committee Member</div>
+            <div class="bc-field"><div class="bc-f-lbl">DATE OF BIRTH</div><div class="bc-f-val">${esc(m.dob)}</div></div>
+            <div class="bc-field"><div class="bc-f-lbl">CONTACT</div><div class="bc-f-val">${esc(m.phone)}</div></div>
+            <div class="bc-field"><div class="bc-f-lbl">EMAIL</div><div class="bc-f-val">${esc(m.email)}</div></div>
+            <div class="bc-field"><div class="bc-f-lbl">ADDRESS</div><div class="bc-f-val">${esc(m.address)}</div></div>
+            <div class="bc-back-mid">
+              <div class="bc-sig-wrap">
+                <img class="bc-sig-img" src="/assets/members/signature.png" alt="Authorised Signatory" loading="lazy">
+                <div class="bc-sig-line"></div>
+                <div class="bc-sig-lbl">AUTHORISED SIGNATORY</div>
+              </div>
+              <div class="bc-qr-box">
+                <img src="/assets/members/qr-vesa.png" alt="Verification QR" loading="lazy">
+                <div class="bc-qr-laser"></div>
+              </div>
+            </div>
+            <div class="bc-back-foot">
+              <div class="bc-back-note">Property of Vesa Studios, Pune. If found, please return to the address above or visit vesastudios.site.</div>
+              <div class="bc-back-id">${esc(m.id)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function flipBurst(el) {
+      if (reduced) return;
+      const r = el.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      for (let i = 0; i < 14; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'bc-burst-dot';
+        const ang = (Math.PI * 2 * i) / 14 + Math.random() * 0.3;
+        const dist = 36 + Math.random() * 44;
+        dot.style.left = cx + 'px'; dot.style.top = cy + 'px';
+        dot.style.setProperty('--bx', Math.cos(ang) * dist + 'px');
+        dot.style.setProperty('--by', Math.sin(ang) * dist + 'px');
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 680);
+      }
+    }
+
+    /* ── Inspect Modal (360° Drag + Momentum + Zoom + Double-tap Flip) ── */
+    const modal = document.getElementById('bc-inspect-modal');
+    const stage = document.getElementById('bc-inspect-stage');
+    const closeInspectBtn = document.getElementById('bc-inspect-close');
+    let inspectActive = false, rotX = 0, rotY = 0, velX = 0, velY = 0, zoom = 1, flippedInspect = false;
+    let dragging = false, lastX = 0, lastY = 0, lastTap = 0, inspectRAF = 0;
+
+    function updateInspectTransform() {
+      const card = stage.querySelector('.bc-card');
+      if (card) {
+        card.style.transform = `scale(${zoom}) rotateX(${rotX}deg) rotateY(${rotY + (flippedInspect ? 180 : 0)}deg)`;
+      }
+    }
+    function inspectLoop() {
+      if (!inspectActive) return;
+      if (!dragging) {
+        rotY += velX; rotX += velY;
+        velX *= 0.94; velY *= 0.94;
+        rotX = Math.max(-75, Math.min(75, rotX));
+        updateInspectTransform();
+      }
+      inspectRAF = requestAnimationFrame(inspectLoop);
+    }
+    function openInspect(member) {
+      stage.innerHTML = buildCardHTML(member);
+      const card = stage.querySelector('.bc-card');
+      if (card) card.classList.add('tilting');
+      rotX = 4; rotY = -8; velX = 0; velY = 0; zoom = 1; flippedInspect = false;
+      inspectActive = true;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      inspectLoop();
+    }
+    function closeInspect() {
+      inspectActive = false;
+      cancelAnimationFrame(inspectRAF);
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    closeInspectBtn.addEventListener('click', closeInspect);
+    modal.addEventListener('click', e => { if (e.target === modal) closeInspect(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && inspectActive) closeInspect(); });
+
+    stage.addEventListener('pointerdown', e => {
+      const now = Date.now();
+      if (now - lastTap < 280) { flippedInspect = !flippedInspect; flipBurst(stage); updateInspectTransform(); }
+      lastTap = now;
+      dragging = true; lastX = e.clientX; lastY = e.clientY;
+      stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      velX = dx * 0.45; velY = -dy * 0.45;
+      rotY += velX; rotX = Math.max(-75, Math.min(75, rotX + velY));
+      lastX = e.clientX; lastY = e.clientY;
+      updateInspectTransform();
+    });
+    stage.addEventListener('pointerup', () => { dragging = false; });
+    stage.addEventListener('wheel', e => {
+      e.preventDefault();
+      zoom = Math.max(0.75, Math.min(1.65, zoom - e.deltaY * 0.001));
+      updateInspectTransform();
+    }, { passive: false });
+
+    /* ── Load & Bind Cards ── */
+    fetch('/data/board-cards.json')
+      .then(r => r.json())
+      .then(members => {
+        const slots = [];
+        members.forEach((m, idx) => {
+          const slot = document.createElement('div');
+          slot.className = 'bc-slot pre-intro';
+          slot.style.setProperty('--ix', ((idx - 2) * -60) + 'px');
+          slot.style.setProperty('--iy', (30 + (idx % 2) * 28) + 'px');
+          slot.style.setProperty('--ir', ((idx - 2) * 7) + 'deg');
+          slot.style.setProperty('--delay', (idx * 95) + 'ms');
+          slot.style.setProperty('--bob-delay', (idx * 0.7) + 's');
+
+          slot.innerHTML = `
+            <div class="bc-bob">
+              <div class="bc-card-wrap" tabindex="0" role="button" aria-pressed="false" aria-label="${esc(m.name)}, ${esc(m.designation)} — Press Enter to flip">
+                ${buildCardHTML(m)}
+              </div>
+            </div>
+            <div class="bc-card-actions">
+              <button type="button" class="bc-chip-btn bc-btn-inspect">Inspect 3D</button>
+              <a href="/verifications/?id=${encodeURIComponent(m.id)}" class="bc-chip-btn bc-chip-verify">Verify &rarr;</a>
+            </div>
+          `;
+          deck.appendChild(slot);
+          slots.push(slot);
+
+          const wrap = slot.querySelector('.bc-card-wrap');
+          const card = slot.querySelector('.bc-card');
+          let flipped = false, pressTimer = null, longPressed = false;
+
+          function applyTilt(nx, ny) {
+            if (reduced) return;
+            const rx = (-ny * 15).toFixed(2);
+            const ry = (nx * 15 + (flipped ? 180 : 0)).toFixed(2);
+            card.classList.add('tilting');
+            card.style.transform = `translateZ(12px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+            card.style.setProperty('--gx', ((nx + 0.5) * 100).toFixed(1) + '%');
+            card.style.setProperty('--gy', ((ny + 0.5) * 100).toFixed(1) + '%');
+            card.style.setProperty('--go', '1');
+            card.style.setProperty('--ha', (115 + nx * 45).toFixed(0) + 'deg');
+            card.style.setProperty('--sx', (-nx * 24).toFixed(1) + 'px');
+            card.style.setProperty('--sy', (18 - ny * 18).toFixed(1) + 'px');
+          }
+          function resetTilt() {
+            card.classList.remove('tilting');
+            card.style.transform = `rotateY(${flipped ? 180 : 0}deg)`;
+            card.style.setProperty('--go', '0');
+            card.style.setProperty('--sx', '0px');
+            card.style.setProperty('--sy', '18px');
+          }
+          function toggleFlip() {
+            flipped = !flipped;
+            wrap.setAttribute('aria-pressed', String(flipped));
+            card.classList.remove('tilting');
+            card.style.transform = `translateZ(34px) scale(1.03) rotateY(${flipped ? 180 : 0}deg)`;
+            flipBurst(wrap);
+            setTimeout(() => { card.style.transform = `rotateY(${flipped ? 180 : 0}deg)`; }, 320);
+          }
+
+          wrap.addEventListener('mouseenter', () => {
+            deck.classList.add('has-active'); slot.classList.add('is-active');
+          });
+          wrap.addEventListener('mousemove', e => {
+            const r = wrap.getBoundingClientRect();
+            applyTilt((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5);
+          });
+          wrap.addEventListener('mouseleave', () => {
+            deck.classList.remove('has-active'); slot.classList.remove('is-active');
+            resetTilt();
+          });
+
+          // Touch drag tilt + long-press inspect
+          wrap.addEventListener('touchstart', e => {
+            longPressed = false;
+            pressTimer = setTimeout(() => { longPressed = true; openInspect(m); }, 480);
+          }, { passive: true });
+          wrap.addEventListener('touchmove', e => {
+            clearTimeout(pressTimer);
+            const t = e.touches[0], r = wrap.getBoundingClientRect();
+            applyTilt(Math.max(-0.5, Math.min(0.5, (t.clientX - r.left) / r.width - 0.5)), Math.max(-0.5, Math.min(0.5, (t.clientY - r.top) / r.height - 0.5)));
+          }, { passive: true });
+          wrap.addEventListener('touchend', () => { clearTimeout(pressTimer); resetTilt(); });
+
+          wrap.addEventListener('click', () => { if (!longPressed) toggleFlip(); });
+          wrap.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlip(); }
+            if (e.key === 'ArrowRight' && slots[idx + 1]) slots[idx + 1].querySelector('.bc-card-wrap').focus();
+            if (e.key === 'ArrowLeft' && slots[idx - 1]) slots[idx - 1].querySelector('.bc-card-wrap').focus();
+          });
+          slot.querySelector('.bc-btn-inspect').addEventListener('click', () => openInspect(m));
+        });
+
+        /* ── Scroll Intro Fan-out ── */
+        function fanOut() {
+          slots.forEach(s => { s.classList.remove('pre-intro'); s.classList.add('fanned'); });
+        }
+        const obs = new IntersectionObserver(entries => {
+          if (entries.some(e => e.isIntersecting)) { fanOut(); obs.disconnect(); }
+        }, { threshold: 0.12 });
+        obs.observe(section);
+        // Also fan out if user clicks About tab later
+        document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => {
+          if (b.dataset.target === 'about') setTimeout(fanOut, 80);
+        }));
+
+        /* ── Mobile Gyroscope Tilt (Graceful Permission) ── */
+        const gyroBtn = document.getElementById('bc-gyro-btn');
+        if (window.DeviceOrientationEvent && gyroBtn && !reduced) {
+          gyroBtn.classList.add('available');
+          function startGyro() {
+            window.addEventListener('deviceorientation', e => {
+              if (e.gamma == null || e.beta == null) return;
+              const nx = Math.max(-0.5, Math.min(0.5, e.gamma / 45));
+              const ny = Math.max(-0.5, Math.min(0.5, (e.beta - 45) / 45));
+              slots.forEach(s => {
+                const c = s.querySelector('.bc-card');
+                if (c) {
+                  c.style.setProperty('--gx', ((nx + 0.5) * 100).toFixed(1) + '%');
+                  c.style.setProperty('--gy', ((ny + 0.5) * 100).toFixed(1) + '%');
+                  c.style.setProperty('--go', '0.75');
+                }
+              });
+            });
+            gyroBtn.style.display = 'none';
+          }
+          gyroBtn.addEventListener('click', () => {
+            if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+              DeviceOrientationEvent.requestPermission().then(res => { if (res === 'granted') startGyro(); }).catch(() => {});
+            } else {
+              startGyro();
+            }
+          });
+        }
+      });
+  })();
   </script>
 
 </body>

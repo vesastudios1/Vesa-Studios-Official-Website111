@@ -72,7 +72,12 @@ The `/verifications/` portal verifies Board Committee credentials against `data/
 
 ### Member Photos
 - Place member portrait images in `assets/members/` (e.g., `assets/members/vesa-bcm-001.jpg`).
-- If a photo file is missing, the verification card automatically falls back to an initials avatar.
+- If a photo file is missing, the verification card and Board Committee 3D ID card automatically fall back to an initials avatar.
+
+### Board Committee 3D ID Cards (`legal.html#about`)
+- The 3D interactive ID cards in the About section read from `data/board-cards.json`.
+- To add another card, append an object to `data/board-cards.json` with **only masked/public** values (`dob` as `"XX / XX / XXXX"`, `phone` as `"+91 XXXXXXXXXX"`, `address` with street/PIN masked with `X`, and public `@vesastudios.site` email).
+- To swap a member's photo (for example, adding Shreyash Dixit's portrait), place the image at `/assets/members/vesa-bcm-005.jpg` — it will automatically replace the `SD` initials avatar.
 
 ---
 
