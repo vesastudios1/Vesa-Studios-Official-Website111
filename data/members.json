@@ -1,48 +1,64 @@
 [
   {
-    "id": "VS-BC-7K2Q9",
-    "name": "Aarav Deshmukh [DUMMY]",
-    "designation": "Chair — Brand & Design Committee",
+    "id": "VESA-BCM-001",
+    "name": "Vedant Baviskar",
+    "designation": "CEO & Founder",
     "organization": "Vesa Studios Board Committee",
-    "photo": "/assets/members/vs-bc-7k2q9.jpg",
+    "photo": "/assets/members/vesa-bcm-001.jpg",
     "memberSince": "2025-01",
     "status": "active",
-    "bio": "Dummy sample record for verification testing. Oversees brand identity standards and creative direction across partner initiatives.",
+    "bio": "Founder & Chief Executive Officer at Vesa Studios. Leads brand strategy, executive direction, and studio partnerships across India.",
     "contact": {
-      "email": "aarav.dummy@vesastudios.site",
-      "phone": "+91 90000 00001",
-      "linkedin": "https://www.linkedin.com/company/vesastudios",
+      "email": "superadmin@vesastudios.site",
+      "phone": "+91 92266 34637",
+      "linkedin": "",
       "website": "https://vesastudios.site"
     }
   },
   {
-    "id": "VS-BC-4M9X2",
-    "name": "Meera Kulkarni [DUMMY]",
-    "designation": "Vice Chair — Digital & AI Systems",
+    "id": "VESA-BCM-002",
+    "name": "Siya Jakhotiya",
+    "designation": "Chief Financial Officer",
     "organization": "Vesa Studios Board Committee",
-    "photo": "/assets/members/vs-bc-4m9x2.jpg",
-    "memberSince": "2025-04",
+    "photo": "/assets/members/vesa-bcm-002.jpg",
+    "memberSince": "2025-01",
     "status": "active",
-    "bio": "Dummy sample record for verification testing. Leads web architecture, automation workflows, and AI integration advisory.",
+    "bio": "Chief Financial Officer at Vesa Studios. Oversees financial planning, client billing operations, and strategic growth.",
     "contact": {
-      "email": "meera.dummy@vesastudios.site",
-      "phone": "",
-      "linkedin": "https://www.linkedin.com/company/vesastudios",
-      "website": ""
+      "email": "siya@vesastudios.site",
+      "phone": "+91 77769 75777",
+      "linkedin": "",
+      "website": "https://vesastudios.site"
     }
   },
   {
-    "id": "VS-BC-8R5N3",
-    "name": "Rohan Verma [DUMMY]",
-    "designation": "Committee Advisor — Print & Collateral",
+    "id": "VESA-BCM-003",
+    "name": "Sambhav Rathod",
+    "designation": "Chief Operating Officer",
     "organization": "Vesa Studios Board Committee",
-    "photo": "/assets/members/vs-bc-8r5n3.jpg",
-    "memberSince": "2024-09",
-    "status": "inactive",
-    "bio": "Dummy sample record for testing inactive member status display. Former advisor for print production and packaging.",
+    "photo": "/assets/members/vesa-bcm-003.jpg",
+    "memberSince": "2025-01",
+    "status": "active",
+    "bio": "Chief Operating Officer at Vesa Studios. Directs project delivery, client operations, and cross-functional studio execution.",
     "contact": {
-      "email": "",
-      "phone": "",
+      "email": "sambhav@vesastudios.site",
+      "phone": "+91 74472 57375",
+      "linkedin": "",
+      "website": "https://vesastudios.site"
+    }
+  },
+  {
+    "id": "VESA-BCM-004",
+    "name": "Ayush Patankar",
+    "designation": "Chief Technical Officer",
+    "organization": "Vesa Studios Board Committee",
+    "photo": "/assets/members/vesa-bcm-004.jpg",
+    "memberSince": "2025-01",
+    "status": "active",
+    "bio": "Chief Technical Officer at Vesa Studios. Architects web platforms, WhatsApp automation systems, and AI integrations.",
+    "contact": {
+      "email": "ayush@vesastudios.site",
+      "phone": "+91 81490 30257",
       "linkedin": "",
       "website": "https://vesastudios.site"
     }

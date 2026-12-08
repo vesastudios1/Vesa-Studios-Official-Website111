@@ -51,11 +51,11 @@ The `/verifications/` portal verifies Board Committee credentials against `data/
 2. Add or remove a JSON object following this schema (keep only **public** information — never store addresses, ID proofs, or dates of birth):
    ```json
    {
-     "id": "VS-BC-7K2Q9",
+     "id": "VESA-BCM-001",
      "name": "Full Name",
      "designation": "Role on the Board",
      "organization": "Vesa Studios Board Committee",
-     "photo": "/assets/members/vs-bc-7k2q9.jpg",
+     "photo": "/assets/members/vesa-bcm-001.jpg",
      "memberSince": "2025-01",
      "status": "active",
      "bio": "Short public bio.",
@@ -67,11 +67,11 @@ The `/verifications/` portal verifies Board Committee credentials against `data/
      }
    }
    ```
-3. Use a non-guessable, non-sequential ID (`VS-BC-XXXXX`). Set `"status"` to `"active"` or `"inactive"`.
+3. Use the `VESA-BCM-XXX` ID format. Set `"status"` to `"active"` or `"inactive"`.
 4. To remove a member, delete their object from `data/members.json` (or set `"status": "inactive"`).
 
 ### Member Photos
-- Place member portrait images in `assets/members/` (e.g., `assets/members/vs-bc-7k2q9.jpg`).
+- Place member portrait images in `assets/members/` (e.g., `assets/members/vesa-bcm-001.jpg`).
 - If a photo file is missing, the verification card automatically falls back to an initials avatar.
 
 ---
